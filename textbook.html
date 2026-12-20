@@ -182,7 +182,28 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:
 .term-name{font-size:14px;font-weight:700;color:var(--red);margin-bottom:4px;}
 .term-desc{font-size:12px;line-height:1.7;color:#444;}
 
-/* カリキュラム */
+
+/* Lv.表 */
+.lv-intro{background:var(--red-pale);border:2px solid var(--red);border-radius:var(--r-sm);padding:14px;margin:0 0 14px;}
+.lv-intro b.big{display:block;font-size:15px;color:var(--red);line-height:1.5;margin-bottom:6px;}
+.lv-intro p{font-size:12px;line-height:1.8;margin:0;color:#333;}
+.lv-eyes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 16px;}
+.lv-eye{background:white;border:1.5px solid #eee;border-radius:var(--r-sm);padding:10px;font-size:13px;font-weight:800;text-align:center;}
+.lv-eye small{display:block;font-size:10px;font-weight:500;color:var(--text2);margin-top:2px;}
+.lv-sec{margin:18px 0 8px;padding:10px 14px;border-radius:30px;color:white;font-weight:900;font-size:15px;}
+.lv-sec.r{background:var(--red);}.lv-sec.g{background:#6F6F6F;}.lv-sec.b{background:var(--blue);}
+.lv-list{display:grid;gap:8px;}
+@media(min-width:760px){.lv-list{grid-template-columns:repeat(2,1fr);}}
+.lv-row{display:flex;align-items:center;gap:10px;background:white;border:1.5px solid #eee;border-radius:14px;padding:10px 12px;}
+.lv-row.hi{background:#fff3cf;border-color:#f0c96b;}
+.lv-badge{flex-shrink:0;min-width:46px;text-align:center;font-weight:900;font-size:13px;color:white;border-radius:20px;padding:5px 8px;}
+.r .lv-badge,.lv-list.r .lv-badge{background:var(--red);}.lv-list.g .lv-badge{background:#6F6F6F;}.lv-list.b .lv-badge{background:var(--blue);}
+.lv-name{flex:1;min-width:0;font-size:14px;font-weight:800;line-height:1.4;}
+.lv-tag{display:inline-block;margin-left:6px;font-size:10px;font-weight:900;color:var(--red);background:white;border:1.5px solid var(--red);border-radius:12px;padding:1px 8px;white-space:nowrap;}
+.lv-link{flex-shrink:0;font-size:11px;font-weight:800;color:var(--blue-dark);text-decoration:none;border:1.5px solid var(--blue);border-radius:14px;padding:4px 10px;white-space:nowrap;}
+.lv-note{font-size:11px;color:var(--text2);line-height:1.7;margin-top:14px;}
+
+/* カリキュラム（旧） */
 .curr-grid{display:grid;gap:10px;}
 @media(min-width:600px){.curr-grid{grid-template-columns:repeat(2,1fr);}}
 @media(min-width:1024px){.curr-grid{grid-template-columns:repeat(3,1fr);}}
@@ -253,7 +274,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:
     <li><a href="#ch3"><span class="num">3</span>マナー・基礎知識</a></li>
     <li><a href="#ch4"><span class="num">4</span>用語辞典</a></li>
     <li><a href="#ch5"><span class="num b">5</span>基礎・準備</a></li>
-    <li><a href="#ch6"><span class="num b">6</span>基本16項目</a></li>
+    <li><a href="#ch6"><span class="num b">6</span>Lv.表</a></li>
     <li><a href="#ch7"><span class="num b">7</span>技術別マスター</a></li>
     <li><a href="#ch8"><span class="num">8</span>上達のヒント</a></li>
     <li><a href="#ch10"><span class="num">10</span>食事・体づくり</a></li>
@@ -279,7 +300,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:
       <li><a href="#ch3" onclick="document.getElementById('mb-toc').classList.remove('open')"><span class="num">3</span>マナー・基礎知識</a></li>
       <li><a href="#ch4" onclick="document.getElementById('mb-toc').classList.remove('open')"><span class="num">4</span>用語辞典</a></li>
       <li><a href="#ch5" onclick="document.getElementById('mb-toc').classList.remove('open')"><span class="num b">5</span>基礎・準備</a></li>
-      <li><a href="#ch6" onclick="document.getElementById('mb-toc').classList.remove('open')"><span class="num b">6</span>基本16項目</a></li>
+      <li><a href="#ch6" onclick="document.getElementById('mb-toc').classList.remove('open')"><span class="num b">6</span>Lv.表</a></li>
       <li><a href="#ch7" onclick="document.getElementById('mb-toc').classList.remove('open')"><span class="num b">7</span>技術別マスター</a></li>
       <li><a href="#ch8" onclick="document.getElementById('mb-toc').classList.remove('open')"><span class="num">8</span>上達のヒント</a></li>
       <li><a href="#ch10" onclick="document.getElementById('mb-toc').classList.remove('open')"><span class="num">10</span>食事・体づくり</a></li>
@@ -308,7 +329,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:
     <a href="#ch3" class="toc-item"><div class="toc-num">3</div><div class="toc-info"><div class="toc-name">マナー・基礎知識</div><div class="toc-desc">挨拶・持ち物・服装</div></div><div class="toc-arrow">→</div></a>
     <a href="#ch4" class="toc-item"><div class="toc-num">4</div><div class="toc-info"><div class="toc-name">ボクシング用語辞典</div><div class="toc-desc">50音順 32語</div></div><div class="toc-arrow">→</div></a>
     <a href="#ch5" class="toc-item"><div class="toc-num b">5</div><div class="toc-info"><div class="toc-name">基礎・準備</div><div class="toc-desc">構え方・バンテージ</div></div><div class="toc-arrow">→</div></a>
-    <a href="#ch6" class="toc-item"><div class="toc-num b">6</div><div class="toc-info"><div class="toc-name">基本カリキュラム16項目</div><div class="toc-desc">自己採点メーター付き</div></div><div class="toc-arrow">→</div></a>
+    <a href="#ch6" class="toc-item"><div class="toc-num b">6</div><div class="toc-info"><div class="toc-name">Lv.で見る あなたの現在地</div><div class="toc-desc">ボクシング・キックのLv.表と動画</div></div><div class="toc-arrow">→</div></a>
     <a href="#ch7" class="toc-item"><div class="toc-num b">7</div><div class="toc-info"><div class="toc-name">技術別マスター</div><div class="toc-desc">22カテゴリ動画集</div></div><div class="toc-arrow">→</div></a>
     <a href="#ch8" class="toc-item"><div class="toc-num">8</div><div class="toc-info"><div class="toc-name">上達のヒント</div><div class="toc-desc">自己診断・家トレ動画</div></div><div class="toc-arrow">→</div></a>
     <a href="#ch10" class="toc-item"><div class="toc-num">10</div><div class="toc-info"><div class="toc-name">食事・体づくり</div><div class="toc-desc">食事・水分・サプリ</div></div><div class="toc-arrow">→</div></a>
@@ -646,29 +667,33 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:
 
 <div class="chapter" id="ch6">
   <div class="ch-num b">CHAPTER 6</div>
-  <div class="ch-ttl">基本カリキュラム16項目</div>
-  <div class="ch-sub">CURRICULUM</div>
+  <div class="ch-ttl">Lv.で見る あなたの現在地</div>
+  <div class="ch-sub">LEVELS</div>
   <div class="ch-line b"></div>
 
   <div class="section">
-    <p>16項目を3段階（×未着手／△挑戦中／○できた）で自己採点しましょう。<strong>合格点は70%以上</strong>。動画で学んで、自分でチェックしてみてください。</p>
-
-    <div class="meter-card">
-      <div class="meter-head">
-        <div>
-          <div class="meter-label">あなたの達成度</div>
-          <div id="curr-status-text" style="font-size:11px;color:var(--text2);margin-top:2px;">読み込み中...</div>
-        </div>
-        <div class="meter-pct" id="curr-pct">0%</div>
-      </div>
-      <div class="meter-bar">
-        <div class="meter-fill" id="curr-fill" style="width:0%"></div>
-        <div class="meter-target"></div>
-      </div>
-      <div class="meter-status ng" id="curr-status">あと70%まで頑張ろう！</div>
+    <div class="lv-intro">
+      <b class="big">最初は、トレーナーが横で一緒に。<br>できたら「一旦」離れて見守ります。</b>
+      <p>ボクシングはジャブ・ワンツー、キックボクササイズはジャブ・ストレート・ミドルキックがスムーズにできたら、トレーナーは一旦離れます。<b>離れても、また必ず教えます。</b>ひとりで練習して、迷ったらいつでも声をかけてください。</p>
     </div>
 
-    <div class="curr-grid" id="curr-grid"></div>
+    <p style="font-weight:800;margin:0 0 4px;">トレーナーが見る、4つのポイント</p>
+    <p style="font-size:12px;color:var(--text2);margin:0;">スピードは求めません。ゆっくりでOKです。</p>
+    <div class="lv-eyes">
+      <div class="lv-eye">① 構え<small>足幅・ガードの高さ</small></div>
+      <div class="lv-eye">② 角度<small>パンチの向き</small></div>
+      <div class="lv-eye">③ 軌道<small>まっすぐ・肘が開かない</small></div>
+      <div class="lv-eye">④ スムーズさ<small>打って、ガードに戻る</small></div>
+    </div>
+
+    <div class="lv-sec r">ボクシング Lv.1〜10</div>
+    <div class="lv-list r" id="lv-box"></div>
+    <div class="lv-sec g">スパーリング Lv.11〜15</div>
+    <div class="lv-list g" id="lv-spar"></div>
+    <div class="lv-sec b">キックボクササイズ Lv.1〜6</div>
+    <div class="lv-list b" id="lv-kick"></div>
+
+    <p class="lv-note">※ Lv.は「基本動作ができているか」の目安です。実戦での強さ（相手や経験）を約束するものではありません。<br>※ ○をつけるのは、自己採点ではなくトレーナーです。どのトレーナーでも、同じ基準で見ます。<br>※ 動画の「準備中」は、順次追加します。</p>
   </div>
 
   <div class="ch-nav">
@@ -1081,23 +1106,6 @@ function calcScore(group, items){
   return Math.round((total / items.length) * 100);
 }
 
-function updateCurrMeter(){
-  const score = calcScore('curr', CURRICULUM);
-  document.getElementById('curr-pct').textContent = score + '%';
-  document.getElementById('curr-fill').style.width = score + '%';
-  const status = document.getElementById('curr-status');
-  const text = document.getElementById('curr-status-text');
-  if(score >= 70){
-    status.className = 'meter-status ok';
-    status.textContent = '🎉 合格ライン突破！';
-    text.textContent = 'ホワイト帯昇格レベル';
-  }else{
-    status.className = 'meter-status ng';
-    status.textContent = `あと${70-score}%で合格！`;
-    text.textContent = '70%が合格ライン';
-  }
-}
-
 function updateCheckMeter(){
   const score = calcScore('check', CHECKS);
   document.getElementById('check-pct').textContent = score + '%';
@@ -1115,27 +1123,49 @@ function updateCheckMeter(){
   }
 }
 
-function renderCurriculum(){
-  const grid = document.getElementById('curr-grid');
-  grid.innerHTML = CURRICULUM.map(c=>{
-    const st = getStatus('curr', c.id);
-    return `<div class="curr-item">
-      <div class="curr-head">
-        <img src="https://img.youtube.com/vi/${c.vid}/mqdefault.jpg" alt="${c.name}" loading="lazy">
-        <div class="curr-info">
-          <div class="curr-num">${c.num}</div>
-          <div class="curr-name">${c.name}</div>
-          <a href="${c.url}" target="_blank" class="curr-link">▶ 動画を見る</a>
-        </div>
-      </div>
-      <div class="curr-status">
-        <button class="cs-btn x ${st==='x'?'active':''}" data-curr="${c.id}" data-val="x">× 未着手</button>
-        <button class="cs-btn t ${st==='t'?'active':''}" data-curr="${c.id}" data-val="t">△ 挑戦中</button>
-        <button class="cs-btn o ${st==='o'?'active':''}" data-curr="${c.id}" data-val="o">○ できた</button>
-      </div>
-    </div>`;
-  }).join('');
+const PL = {basic:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX2-Uds0M723ZXstza-qnrhK', step:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX0AWS33RDigJTACi6Dfu-XO', def:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX1DGpbcr2Prh4lUOuhXp5KJ', mass:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX0Wv1txthbYTIEvaroAaRF0', counter:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX0hbU1jPJxY_ifrFwU-_oVa'};
+const LV_BOX = [
+  {n:1,name:'構え・ガード・戻し',url:PL.basic},
+  {n:2,name:'ジャブ',url:'https://youtu.be/Aqvc5L3u1so',hi:1},
+  {n:3,name:'ストレート（ワンツー）',url:'https://youtu.be/KNTLVDEeVvk',hi:1,tag:'ここで一旦離れる'},
+  {n:4,name:'ステップ（前後）',url:'https://youtu.be/AY_WR3gSufo'},
+  {n:5,name:'フック（左右）',url:'https://youtu.be/qi6s86i6qL8'},
+  {n:6,name:'アッパー（左右）',url:'https://youtu.be/wmzNv_7lhA0'},
+  {n:7,name:'サイドステップ（左右）',url:PL.step},
+  {n:8,name:'ボディ（ジャブ・ストレート）',url:'https://youtu.be/lM6bNATSsAs'},
+  {n:9,name:'ディフェンス',url:PL.def},
+  {n:10,name:'マスボクシング 2分1R',url:PL.mass},
+];
+const LV_SPAR = [
+  {n:11,name:'ブロッキング（受ける）',url:PL.def},
+  {n:12,name:'ショートレンジ（接近戦）'},
+  {n:13,name:'ボディアッパー',url:'https://youtu.be/w9cjTuBFxJ4'},
+  {n:14,name:'基本カウンター（右クロス・パリィ返し）',url:PL.counter},
+  {n:15,name:'スパーリング（安全ルールを守って実戦）'},
+];
+const LV_KICK = [
+  {n:1,name:'構え・ガード・戻し'},
+  {n:2,name:'ジャブ・ストレート',hi:1},
+  {n:3,name:'ミドルキック',hi:1,tag:'ここで一旦離れる'},
+  {n:4,name:'フック・アッパー'},
+  {n:5,name:'膝蹴り'},
+  {n:6,name:'フットワーク＋パンチ・キックのコンボ'},
+];
+function renderLvList(id, items){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.innerHTML = items.map(c=>`<div class="lv-row${c.hi?' hi':''}">
+    <div class="lv-badge">Lv.${c.n}</div>
+    <div class="lv-name">${c.name}${c.tag?`<span class="lv-tag">${c.tag}</span>`:''}</div>
+    ${c.url?`<a class="lv-link" href="${c.url}" target="_blank" rel="noopener">▶ 動画</a>`:`<span class="lv-link" style="opacity:.45;border-style:dashed;">準備中</span>`}
+  </div>`).join('');
 }
+function renderCurriculum(){
+  renderLvList('lv-box', LV_BOX);
+  renderLvList('lv-spar', LV_SPAR);
+  renderLvList('lv-kick', LV_KICK);
+}
+function updateCurrMeter(){}
 
 function renderChecks(){
   const list = document.getElementById('check-list');
