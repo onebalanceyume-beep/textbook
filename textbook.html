@@ -209,6 +209,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:
 .lv-detail{display:none;background:white;border:1.5px solid #eee;border-top:none;border-radius:0 0 14px 14px;padding:12px;margin-top:0;}
 .lv-wrap.open .lv-detail{display:block;}
 .lv-detail img{display:block;width:100%;max-height:200px;object-fit:contain;margin:0 auto 10px;}
+.lv-one{background:var(--red-pale);border-left:4px solid var(--red);border-radius:8px;padding:10px 12px;font-size:13px;font-weight:800;line-height:1.7;margin-bottom:12px;}
 .lv-pts-t{font-size:11px;font-weight:800;color:var(--text2);text-align:center;margin-bottom:6px;}
 .lv-pts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
 .lv-pts div{background:#fff7f8;border-radius:10px;padding:8px 2px;text-align:center;font-size:11px;font-weight:800;}
@@ -1107,8 +1108,8 @@ function updateCheckMeter(){
 const PL = {basic:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX2-Uds0M723ZXstza-qnrhK', step:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX0AWS33RDigJTACi6Dfu-XO', def:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX1DGpbcr2Prh4lUOuhXp5KJ', mass:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX0Wv1txthbYTIEvaroAaRF0', counter:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX0hbU1jPJxY_ifrFwU-_oVa'};
 const LV_BOX = [
   {n:1,name:'構え・ガード・戻し',url:PL.basic},
-  {n:2,name:'ジャブ',url:'https://youtu.be/Aqvc5L3u1so',hi:1,img:'lv2_jab'},
-  {n:3,name:'ストレート（ワンツー）',url:'https://youtu.be/KNTLVDEeVvk',hi:1,tag:'ここで一旦離れる',img:'lv3_onetwo'},
+  {n:2,name:'ジャブ',url:'https://youtu.be/Aqvc5L3u1so',hi:1,img:'lv2_jab',pt:'鼻の高さに、まっすぐ。構えを崩さずに打つ。'},
+  {n:3,name:'ストレート（ワンツー）',url:'https://youtu.be/KNTLVDEeVvk',hi:1,tag:'ここで一旦離れる',img:'lv3_onetwo',pt:'右ストレートは、足をしっかりひねる。槍のように、まっすぐ刺す。バランスを崩さずに打つ。'},
   {n:4,name:'ステップ（前後）',url:'https://youtu.be/AY_WR3gSufo',img:'lv4_step'},
   {n:5,name:'フック（左右）',url:'https://youtu.be/qi6s86i6qL8'},
   {n:6,name:'アッパー（左右）',url:'https://youtu.be/wmzNv_7lhA0'},
@@ -1140,7 +1141,7 @@ function renderLvList(id, items){
     <div class="lv-name">${c.name}${c.tag?`<span class="lv-tag">${c.tag}</span>`:''}</div>
     ${c.url?`<a class="lv-link" href="${c.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">▶ 動画</a>`:`<span class="lv-link" style="opacity:.45;border-style:dashed;">準備中</span>`}
     ${c.img?'<span class="lv-arrow">▼</span>':''}
-  </div>${c.img?`<div class="lv-detail"><img src="img/${c.img}.jpg" alt="${c.name}" loading="lazy"><div class="lv-pts-t">トレーナーが見る4つのポイント</div><div class="lv-pts"><div><b>1</b>構え</div><div><b>2</b>角度</div><div><b>3</b>軌道</div><div><b>4</b>スムーズさ</div></div></div>`:''}</div>`).join('');
+  </div>${c.img?`<div class="lv-detail"><img src="img/${c.img}.jpg" alt="${c.name}" loading="lazy">${c.pt?`<div class="lv-one">${c.pt}</div>`:''}<div class="lv-pts-t">トレーナーが見る4つのポイント</div><div class="lv-pts"><div><b>1</b>構え</div><div><b>2</b>角度</div><div><b>3</b>軌道</div><div><b>4</b>スムーズさ</div></div></div>`:''}</div>`).join('');
 }
 function renderCurriculum(){
   renderLvList('lv-box', LV_BOX);
