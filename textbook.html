@@ -201,6 +201,18 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:
 .lv-name{flex:1;min-width:0;font-size:14px;font-weight:800;line-height:1.4;}
 .lv-tag{display:inline-block;margin-left:6px;font-size:10px;font-weight:900;color:var(--red);background:white;border:1.5px solid var(--red);border-radius:12px;padding:1px 8px;white-space:nowrap;}
 .lv-link{flex-shrink:0;font-size:11px;font-weight:800;color:var(--blue-dark);text-decoration:none;border:1.5px solid var(--blue);border-radius:14px;padding:4px 10px;white-space:nowrap;}
+.lv-wrap{display:block;}
+.lv-row.has{cursor:pointer;}
+.lv-arrow{font-size:10px;color:var(--text2);transition:transform .2s;}
+.lv-wrap.open .lv-row{border-bottom-left-radius:0;border-bottom-right-radius:0;}
+.lv-wrap.open .lv-arrow{transform:rotate(180deg);}
+.lv-detail{display:none;background:white;border:1.5px solid #eee;border-top:none;border-radius:0 0 14px 14px;padding:12px;margin-top:0;}
+.lv-wrap.open .lv-detail{display:block;}
+.lv-detail img{display:block;width:100%;max-height:200px;object-fit:contain;margin:0 auto 10px;}
+.lv-pts-t{font-size:11px;font-weight:800;color:var(--text2);text-align:center;margin-bottom:6px;}
+.lv-pts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.lv-pts div{background:#fff7f8;border-radius:10px;padding:8px 2px;text-align:center;font-size:11px;font-weight:800;}
+.lv-pts b{display:block;width:22px;height:22px;line-height:22px;margin:0 auto 4px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;}
 .lv-note{font-size:11px;color:var(--text2);line-height:1.7;margin-top:14px;}
 
 /* カリキュラム（旧） */
@@ -1095,9 +1107,9 @@ function updateCheckMeter(){
 const PL = {basic:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX2-Uds0M723ZXstza-qnrhK', step:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX0AWS33RDigJTACi6Dfu-XO', def:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX1DGpbcr2Prh4lUOuhXp5KJ', mass:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX0Wv1txthbYTIEvaroAaRF0', counter:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX0hbU1jPJxY_ifrFwU-_oVa'};
 const LV_BOX = [
   {n:1,name:'構え・ガード・戻し',url:PL.basic},
-  {n:2,name:'ジャブ',url:'https://youtu.be/Aqvc5L3u1so',hi:1},
-  {n:3,name:'ストレート（ワンツー）',url:'https://youtu.be/KNTLVDEeVvk',hi:1,tag:'ここで一旦離れる'},
-  {n:4,name:'ステップ（前後）',url:'https://youtu.be/AY_WR3gSufo'},
+  {n:2,name:'ジャブ',url:'https://youtu.be/Aqvc5L3u1so',hi:1,img:'lv2_jab'},
+  {n:3,name:'ストレート（ワンツー）',url:'https://youtu.be/KNTLVDEeVvk',hi:1,tag:'ここで一旦離れる',img:'lv3_onetwo'},
+  {n:4,name:'ステップ（前後）',url:'https://youtu.be/AY_WR3gSufo',img:'lv4_step'},
   {n:5,name:'フック（左右）',url:'https://youtu.be/qi6s86i6qL8'},
   {n:6,name:'アッパー（左右）',url:'https://youtu.be/wmzNv_7lhA0'},
   {n:7,name:'サイドステップ（左右）',url:PL.step},
@@ -1123,11 +1135,12 @@ const LV_KICK = [
 function renderLvList(id, items){
   const el = document.getElementById(id);
   if(!el) return;
-  el.innerHTML = items.map(c=>`<div class="lv-row${c.hi?' hi':''}">
+  el.innerHTML = items.map(c=>`<div class="lv-wrap"><div class="lv-row${c.hi?' hi':''}${c.img?' has':''}" ${c.img?'onclick="this.parentNode.classList.toggle(\'open\')"':''}>
     <div class="lv-badge">Lv.${c.n}</div>
     <div class="lv-name">${c.name}${c.tag?`<span class="lv-tag">${c.tag}</span>`:''}</div>
-    ${c.url?`<a class="lv-link" href="${c.url}" target="_blank" rel="noopener">▶ 動画</a>`:`<span class="lv-link" style="opacity:.45;border-style:dashed;">準備中</span>`}
-  </div>`).join('');
+    ${c.url?`<a class="lv-link" href="${c.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">▶ 動画</a>`:`<span class="lv-link" style="opacity:.45;border-style:dashed;">準備中</span>`}
+    ${c.img?'<span class="lv-arrow">▼</span>':''}
+  </div>${c.img?`<div class="lv-detail"><img src="img/${c.img}.jpg" alt="${c.name}" loading="lazy"><div class="lv-pts-t">トレーナーが見る4つのポイント</div><div class="lv-pts"><div><b>1</b>構え</div><div><b>2</b>角度</div><div><b>3</b>軌道</div><div><b>4</b>スムーズさ</div></div></div>`:''}</div>`).join('');
 }
 function renderCurriculum(){
   renderLvList('lv-box', LV_BOX);
