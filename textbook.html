@@ -397,6 +397,15 @@ body{background:var(--cr);font-family:var(--sans);color:var(--k);}
 .chapter p,.chapter li,.box p,.term-desc{line-break:strict;text-wrap:pretty;}
 .sv-main{margin-right:10px;padding:22px 20px 24px;}
 .sv-lead{text-wrap:balance;}
+
+/* ロゴ：枠なし・大きく */
+.sv-logo{background:none;border:0;height:auto;padding:0;margin:6px 0 16px;justify-content:flex-start;}
+.sv-logo img{max-height:110px;max-width:100%;width:auto;}
+.sv-logo.hk img{max-height:150px;}
+.sv-ic{border:0;background:none;width:60px;height:60px;}
+.cover-logo{border:0;box-shadow:none;}
+.sv-logo img,.sv-ic{mix-blend-mode:multiply;}
+.sv-logo.ot img{max-height:104px;}
 </style>
 </head>
 <body>
@@ -1030,7 +1039,7 @@ body{background:var(--cr);font-family:var(--sans);color:var(--k);}
   </div>
 
   <div class="sv-main" style="--c:#4a3530;">
-    <div class="sv-tag">PERSONAL</div><div class="sv-logo"><img src="img/lg-onetre.png" alt="" loading="lazy"></div>
+    <div class="sv-tag">PERSONAL</div><div class="sv-logo ot"><img src="img/lg-onetre.png" alt="" loading="lazy"></div>
     <div class="t">ONE-TRE<br>パーソナルトレーニングジム</div>
     <ul class="sv-ul">
       <li><b>形式</b>完全マンツーマン・プライベートメニュー</li>
@@ -1042,7 +1051,7 @@ body{background:var(--cr);font-family:var(--sans);color:var(--k);}
   </div>
 
   <div class="sv-main" style="--c:#4a3530;">
-    <div class="sv-tag">SOCIAL</div><div class="sv-logo"><img src="img/lg-happykids.png" alt="" loading="lazy"></div>
+    <div class="sv-tag">SOCIAL</div><div class="sv-logo hk"><img src="img/lg-happykids.png" alt="" loading="lazy"></div>
     <div class="t">HAPPY KIDS PROJECT</div>
     <ul class="sv-ul">
       <li><b>目的</b>児童養護施設の子どもたちの自立支援</li>
