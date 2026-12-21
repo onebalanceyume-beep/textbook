@@ -469,6 +469,20 @@ body{background:#fff;}
 
 /* メーター グラデ(A案) */
 .meter-fill,.sc-bar-fill{background:linear-gradient(90deg,#FF7A7F,#DD0B1B)!important;}
+
+/* 8-5 タイプ診断 */
+.st-q{margin:0 8px 18px 0;border:2px solid #111;background:#fff;box-shadow:6px 6px 0 #DD0B1B;}
+.st-qt{background:#111;color:#fff;font-weight:900;font-size:15px;padding:10px 14px;display:flex;gap:10px;align-items:center;}
+.st-no{background:#DD0B1B;font-style:italic;padding:2px 8px;}
+.st-opt{display:block;width:100%;text-align:left;background:#fff;border:0;border-top:2px solid #111;padding:14px;font:inherit;font-weight:700;font-size:14px;line-height:1.6;color:#111;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.st-qt+.st-opt{border-top:0;}
+.st-opt.on{background:#DD0B1B;color:#fff;}
+.st-prog{font-weight:900;font-style:italic;font-size:16px;margin:6px 0 16px;}
+.st-card{margin:6px 8px 18px 0;border:3px solid #111;background:#fff;box-shadow:8px 8px 0 #DD0B1B;padding:22px 16px;text-align:center;}
+.st-lab{font-weight:900;font-size:13px;color:#DD0B1B;letter-spacing:2px;}
+.st-name{font-weight:900;font-style:italic;font-size:30px;margin:6px 0;}
+.st-desc{font-weight:700;font-size:14px;line-height:1.7;}
+.st-cnt{margin-top:12px;font-size:12px;font-weight:700;color:#555;}
 </style>
 </head>
 <body>
@@ -965,6 +979,14 @@ body{background:#fff;}
     </div>
   </div>
 
+  <div class="section">
+    <h3>8-5. 自分の戦い方タイプ診断</h3>
+    <p>「どっちが好き？」で選ぶだけ。<br>全部こたえると、タイプが出ます。</p>
+    <div id="style-q"></div>
+    <div class="st-result" id="style-result"></div>
+    <p class="sc-note">※ 答えは、このスマホの中だけに保存されます。</p>
+  </div>
+
   <div class="ch-nav">
     <a href="#ch7" class="prev">← 第7章へ</a>
     <a href="#ch10" class="next">第10章へ →</a>
@@ -1320,6 +1342,41 @@ const SC = [
   {lv:'Lv.5', name:'フック（左右）', items:[
     ['s5a','フックを打つとき、反対の手のガードがある'],['s5b','横にも、ちゃんと動ける']]}
 ];
+
+const STQ=[
+ ['q1','戦い方は？',['攻める方が好き','どちらでもない','下がる方が好き']],
+ ['q2','当てたいパンチは？',['強い一発を当てたい','どちらでもない','細かいパンチを弱くても当てたい']],
+ ['q3','相手の懐に潜るのは？',['好き','どちらでもない','どちらかというと嫌い']],
+ ['q4','ボディ打ちは？',['好き','どちらでもない','あまり好きじゃない']],
+ ['q5','足を使うのは？',['使いたくない','どちらでもない','好き']],
+ ['q6','ガードは？',['高くちゃんと上げたい','どちらでもない','下げてもいい。打ちやすい位置に置く']],
+ ['q7','アッパーは？',['得意','どちらでもない','どちらかというと苦手']]
+];
+const STV=['f','b','a'];
+const STT={
+ f:{n:'ファイター',d:'前に出て、強いパンチで勝負するタイプ。'},
+ b:{n:'ボクサー',d:'攻めも守りもできる、バランス型。'},
+ a:{n:'アウトボクサー',d:'距離をとって、足を使って細かく当てるタイプ。'}
+};
+function renderStyle(){
+  const box=document.getElementById('style-q'); if(!box) return;
+  let ans=0; const c={f:0,b:0,a:0};
+  box.innerHTML=STQ.map((q,i)=>{
+    const cur=getStatus('style',q[0]);
+    if(cur){ans++;c[cur]++;}
+    return `<div class="st-q"><div class="st-qt"><span class="st-no">Q${i+1}</span>${q[1]}</div>`+
+      q[2].map((t,j)=>`<button class="st-opt ${cur===STV[j]?'on':''}" data-q="${q[0]}" data-v="${STV[j]}">${t}</button>`).join('')+`</div>`;
+  }).join('');
+  const r=document.getElementById('style-result');
+  if(ans<STQ.length){r.innerHTML=`<div class="st-prog">こたえた数　${ans} / ${STQ.length}</div>`;return;}
+  const mx=Math.max(c.f,c.b,c.a); const top=['f','b','a'].filter(k=>c[k]===mx);
+  const k=top.length===1?top[0]:'b';
+  r.innerHTML=`<div class="st-card"><div class="st-lab">あなたのタイプ</div><div class="st-name">${STT[k].n}</div><div class="st-desc">${STT[k].d}</div><div class="st-cnt">ファイター ${c.f}　／　ボクサー ${c.b}　／　アウトボクサー ${c.a}</div></div>`;
+}
+document.addEventListener('click',function(e){
+  const o=e.target.closest('.st-opt'); if(!o) return;
+  e.preventDefault(); setStatus('style',o.dataset.q,o.dataset.v); renderStyle();
+});
 function renderChecks(){
   const list = document.getElementById('check-list');
   const all=SC.reduce((a,g)=>a+g.items.length,0), done=SC.reduce((a,g)=>a+g.items.filter(i=>getStatus('check',i[0])==='o').length,0);
@@ -1403,7 +1460,7 @@ window.addEventListener('scroll', ()=>{
 (function(){document.querySelectorAll('.chapter').forEach(function(c){var n=c.querySelector(':scope>.ch-num');if(!n||c.querySelector(':scope>.ch-head'))return;var h=document.createElement('div');h.className='ch-head';var els=[];var e=n;while(e&&els.length<4&&/ch-(num|ttl|sub|line)/.test(e.className)){els.push(e);e=e.nextElementSibling}c.insertBefore(h,n);els.forEach(function(x){h.appendChild(x)})})})();
 window.addEventListener('DOMContentLoaded', ()=>{
   renderCurriculum();
-  renderChecks();
+  renderChecks(); renderStyle();
   renderCats();
   updateCurrMeter();
   updateCheckMeter();
