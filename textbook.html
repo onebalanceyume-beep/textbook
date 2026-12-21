@@ -492,6 +492,12 @@ body{background:#fff;}
 .mc-row b{font-size:17px;font-weight:900;}
 .mycard .sc-bar{margin-top:8px;}
 .mc-note{margin-top:8px;font-size:11px;font-weight:700;color:#555;}
+
+.toc-back{display:block;margin-top:10px;text-align:center;padding:13px;border:3px solid #111;background:#fff;color:#111;font-weight:900;font-size:14px;text-decoration:none;box-shadow:4px 4px 0 #DD0B1B;}
+html{scroll-behavior:auto !important;}
+body.paged .cover,body.paged .home-toc{display:none;}
+body.paged .chapter:not(.on){display:none;}
+body:not(.paged) .chapter[id]{display:none;}
 </style>
 </head>
 <body>
@@ -552,7 +558,7 @@ body{background:#fff;}
   <div class="cover-foot">ONE-BALANCE BOXING GYM</div>
 </div>
 
-<div class="chapter">
+<div class="chapter home-toc">
   <div class="ch-num">CONTENTS</div>
   <div class="ch-ttl">目次</div>
   <div class="ch-sub">Table of Contents</div>
@@ -644,6 +650,7 @@ body{background:#fff;}
     <a href="#top" class="prev">← 表紙へ</a>
     <a href="#ch2" class="next">第2章へ →</a>
   </div>
+  <a href="#top" class="toc-back">📖 目次にもどる</a>
 </div>
 
 <div class="chapter" id="ch2">
@@ -717,6 +724,7 @@ body{background:#fff;}
     <a href="#ch1" class="prev">← 第1章へ</a>
     <a href="#ch3" class="next">第3章へ →</a>
   </div>
+  <a href="#top" class="toc-back">📖 目次にもどる</a>
 </div>
 
 <div class="chapter" id="ch3">
@@ -799,6 +807,7 @@ body{background:#fff;}
     <a href="#ch2" class="prev">← 第2章へ</a>
     <a href="#ch4" class="next">第4章へ →</a>
   </div>
+  <a href="#top" class="toc-back">📖 目次にもどる</a>
 </div>
 
 <div class="chapter" id="ch4">
@@ -849,6 +858,7 @@ body{background:#fff;}
     <a href="#ch3" class="prev">← 第3章へ</a>
     <a href="#ch5" class="next">第5章へ →</a>
   </div>
+  <a href="#top" class="toc-back">📖 目次にもどる</a>
 </div>
 
 <div class="chapter" id="ch5">
@@ -911,6 +921,7 @@ body{background:#fff;}
     <a href="#ch4" class="prev">← 第4章へ</a>
     <a href="#ch6" class="next">第6章へ →</a>
   </div>
+  <a href="#top" class="toc-back">📖 目次にもどる</a>
 </div>
 
 <div class="chapter" id="ch6">
@@ -948,6 +959,7 @@ body{background:#fff;}
     <a href="#ch5" class="prev">← 第5章へ</a>
     <a href="#ch7" class="next">第7章へ →</a>
   </div>
+  <a href="#top" class="toc-back">📖 目次にもどる</a>
 </div>
 
 <div class="chapter" id="ch7">
@@ -965,6 +977,7 @@ body{background:#fff;}
     <a href="#ch6" class="prev">← 第6章へ</a>
     <a href="#ch8" class="next">第8章へ →</a>
   </div>
+  <a href="#top" class="toc-back">📖 目次にもどる</a>
 </div>
 
 <div class="chapter" id="ch8">
@@ -1008,6 +1021,7 @@ body{background:#fff;}
     <a href="#ch7" class="prev">← 第7章へ</a>
     <a href="#ch10" class="next">第10章へ →</a>
   </div>
+  <a href="#top" class="toc-back">📖 目次にもどる</a>
 </div>
 
 <div class="chapter" id="ch10">
@@ -1097,6 +1111,7 @@ body{background:#fff;}
     <a href="#ch8" class="prev">← 第8章へ</a>
     <a href="#ch11" class="next">第11章へ →</a>
   </div>
+  <a href="#top" class="toc-back">📖 目次にもどる</a>
 </div>
 
 <div class="chapter" id="ch11">
@@ -1155,6 +1170,7 @@ body{background:#fff;}
     <a href="#ch10" class="prev">← 第10章へ</a>
     <a href="#top" class="next">↑ 表紙へ</a>
   </div>
+  <a href="#top" class="toc-back">📖 目次にもどる</a>
 </div>
 
 <div class="footer">
@@ -1505,6 +1521,21 @@ window.addEventListener('DOMContentLoaded', ()=>{
   updateCheckMeter();
   loadWatchStates();
 });
+</script>
+
+<script>
+(function(){
+  function route(){
+    var h=location.hash||'';var m=/^#(ch\d+)$/.exec(h);
+    document.querySelectorAll('.chapter.on').forEach(function(e){e.classList.remove('on');});
+    var t=m&&document.getElementById(m[1]);
+    if(t){t.classList.add('on');document.body.classList.add('paged');}
+    else{document.body.classList.remove('paged');}
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);
+  route();
+})();
 </script>
 </body>
 </html>
