@@ -1577,10 +1577,11 @@ window.addEventListener('DOMContentLoaded', ()=>{
     if(t){t.classList.add('on');document.body.classList.add('paged');}
     else{document.body.classList.remove('paged');}
     window.scrollTo(0,0);
-    if(!(t&&m[2]))setTimeout(function(){window.scrollTo(0,0);},30);
+    if(!(t&&m[2])){[30,120,300,600].forEach(function(ms){setTimeout(function(){window.scrollTo(0,0);},ms);});}
     if(t&&m[2]){var e=document.getElementById(m[2]);if(e)setTimeout(function(){e.scrollIntoView();window.scrollBy(0,-12);},30);}
   }
   window.addEventListener('hashchange',route);
+  try{history.scrollRestoration='manual';}catch(e){}
   buildSubs();route();
 })();
 </script>
