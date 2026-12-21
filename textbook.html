@@ -387,6 +387,16 @@ body{background:var(--cr);font-family:var(--sans);color:var(--k);}
 .sv-logo{background:#fff;border:3px solid var(--k);display:flex;align-items:center;justify-content:center;height:96px;margin:4px 0 14px;padding:8px;}
 .sv-logo img{max-height:100%;max-width:100%;object-fit:contain;}
 .sv-ic{width:54px;height:54px;object-fit:contain;background:#fff;border:2px solid var(--k);flex-shrink:0;}
+
+/* 余白アップ・改行 */
+.chapter{padding-left:22px;padding-right:22px;}
+.ch-head{margin-left:-38px;margin-right:-38px;padding-left:24px;padding-right:24px;}
+@media(min-width:768px){.chapter{padding-left:32px;padding-right:32px;}.ch-head{margin-left:-64px;margin-right:-64px;padding-left:32px;padding-right:32px;}}
+@media(min-width:1024px){.ch-head{margin-left:-72px;margin-right:-72px;}}
+.ch-head .ch-ttl{font-size:clamp(24px,7.2vw,38px);text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;}
+.chapter p,.chapter li,.box p,.term-desc{line-break:strict;text-wrap:pretty;}
+.sv-main{margin-right:10px;padding:22px 20px 24px;}
+.sv-lead{text-wrap:balance;}
 </style>
 </head>
 <body>
@@ -801,7 +811,7 @@ body{background:var(--cr);font-family:var(--sans);color:var(--k);}
 
 <div class="chapter" id="ch6">
   <div class="ch-num b">CHAPTER 6</div>
-  <div class="ch-ttl">Lv.で見る あなたの現在地</div>
+  <div class="ch-ttl">Lv.で見る<br>あなたの現在地</div>
   <div class="ch-sub">LEVELS</div>
   <div class="ch-line b"></div>
 
@@ -994,11 +1004,11 @@ body{background:var(--cr);font-family:var(--sans);color:var(--k);}
 
 <div class="chapter" id="ch11">
   <div class="ch-num g">CHAPTER 11</div>
-  <div class="ch-ttl">ONE-BALANCEのサービス案内</div>
+  <div class="ch-ttl">ONE-BALANCEの<br>サービス案内</div>
   <div class="ch-sub">SERVICES</div>
   <div class="ch-line g"></div>
 
-  <p class="sv-lead">教科書を読んでいただき、ありがとうございました。<br>最後に、ONE-BALANCEの取り組みを紹介します。</p>
+  <p class="sv-lead">教科書を読んでいただき、<br>ありがとうございました。<br>最後に、ONE-BALANCEの<br>取り組みを紹介します。</p>
 
   <div class="sv-main" style="--c:#DB444C;">
     <div class="sv-tag">ONE-BALANCE</div>
@@ -1012,7 +1022,7 @@ body{background:var(--cr);font-family:var(--sans);color:var(--k);}
 
   <div class="sv-main" style="--c:#DB444C;">
     <div class="sv-tag">BOXING</div><div class="sv-logo"><img src="img/lg-gym.jpg" alt="" loading="lazy"></div>
-    <div class="t">ONE-BALANCEボクシングジム</div>
+    <div class="t">ONE-BALANCE<br>ボクシングジム</div>
     <ul class="sv-ul">
       <li><b>内容</b>ボクシング・キックボクササイズ・仲間・大会</li>
     </ul>
@@ -1021,7 +1031,7 @@ body{background:var(--cr);font-family:var(--sans);color:var(--k);}
 
   <div class="sv-main" style="--c:#4a3530;">
     <div class="sv-tag">PERSONAL</div><div class="sv-logo"><img src="img/lg-onetre.png" alt="" loading="lazy"></div>
-    <div class="t">ONE-TRE パーソナル</div>
+    <div class="t">ONE-TRE<br>パーソナルトレーニングジム</div>
     <ul class="sv-ul">
       <li><b>形式</b>完全マンツーマン・プライベートメニュー</li>
       <li><b>目標</b>どこも痛くない、使える体</li>
