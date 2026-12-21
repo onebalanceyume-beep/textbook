@@ -498,6 +498,10 @@ html{scroll-behavior:auto !important;}
 body.paged .cover,body.paged .home-toc{display:none;}
 body.paged .chapter:not(.on){display:none;}
 body:not(.paged) .chapter[id]{display:none;}
+.eyes-top{margin:0 8px 22px 0;}
+.toc-subs{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px 54px;}
+.toc-subs a{font-size:12px;font-weight:700;color:#111;background:#fff;border:2px solid #111;border-radius:999px;padding:5px 10px;text-decoration:none;line-height:1.2;}
+.toc-subs a:active{background:#DD0B1B;color:#fff;border-color:#DD0B1B;}
 </style>
 </head>
 <body>
@@ -567,10 +571,21 @@ body:not(.paged) .chapter[id]{display:none;}
   <div class="mycard">
     <div class="mc-lab">MY CARD</div>
     <div class="mc-name"><input id="mc-name" type="text" maxlength="12" placeholder="なまえを入力" autocomplete="off"></div>
-    <div class="mc-row"><span>タイプ</span><b id="mc-type">未診断（8-5でチェック）</b></div>
+    <div class="mc-row"><span>タイプ</span><b id="mc-type">未診断（8-3でチェック）</b></div>
     <div class="mc-row"><span>達成</span><b id="mc-pct">0%</b></div>
     <div class="sc-bar"><div class="sc-bar-fill" id="mc-bar"></div></div>
     <div class="mc-note">自分のスマホ専用。開くたびに、今の達成が出ます。</div>
+  </div>
+
+    <div class="eyes-top">
+    <p style="font-weight:900;margin:0 0 2px;font-size:15px;">できたかどうかは、この4つで見ます</p>
+    <p style="font-size:12px;color:var(--text2);margin:0 0 8px;">スピードは求めません。ゆっくりでOKです。</p>
+    <div class="lv-eyes">
+      <div class="lv-eye">① 構え<small>足幅・ガードの高さ</small></div>
+      <div class="lv-eye">② 角度<small>パンチの向き</small></div>
+      <div class="lv-eye">③ 軌道<small>まっすぐ・肘が開かない</small></div>
+      <div class="lv-eye">④ スムーズさ<small>打って、ガードに戻る</small></div>
+    </div>
   </div>
 
   <div class="toc-grid">
@@ -581,7 +596,7 @@ body:not(.paged) .chapter[id]{display:none;}
     <a href="#ch5" class="toc-item"><div class="toc-num b">5</div><div class="toc-info"><div class="toc-name">基礎・準備</div><div class="toc-desc">構え方・バンテージ</div></div><div class="toc-arrow">→</div></a>
     <a href="#ch6" class="toc-item"><div class="toc-num b">6</div><div class="toc-info"><div class="toc-name">Lv.で見る あなたの現在地</div><div class="toc-desc">ボクシング・キックのLv.表と動画</div></div><div class="toc-arrow">→</div></a>
     <a href="#ch7" class="toc-item"><div class="toc-num b">7</div><div class="toc-info"><div class="toc-name">技術別マスター</div><div class="toc-desc">22カテゴリ動画集</div></div><div class="toc-arrow">→</div></a>
-    <a href="#ch8" class="toc-item"><div class="toc-num">8</div><div class="toc-info"><div class="toc-name">上達のヒント</div><div class="toc-desc">自己診断・家トレ動画</div></div><div class="toc-arrow">→</div></a>
+    <a href="#ch8" class="toc-item"><div class="toc-num">8</div><div class="toc-info"><div class="toc-name">上達のヒント</div><div class="toc-desc">セルフチェック・家トレ動画・タイプ診断</div></div><div class="toc-arrow">→</div></a>
     <a href="#ch10" class="toc-item"><div class="toc-num">10</div><div class="toc-info"><div class="toc-name">食事・体づくり</div><div class="toc-desc">食事・水分・サプリ</div></div><div class="toc-arrow">→</div></a>
     <a href="#ch11" class="toc-item"><div class="toc-num g">11</div><div class="toc-info"><div class="toc-name">サービス案内</div><div class="toc-desc">ONE-BALANCEの取り組み</div></div><div class="toc-arrow">→</div></a>
   </div>
@@ -613,7 +628,7 @@ body:not(.paged) .chapter[id]{display:none;}
   </div>
 
   <div class="section" style="margin-top:32px;">
-    <h3>1-3. 代表からのご挨拶</h3>
+    <h3 id="s-1-1" data-toc="1">1-1. 代表からのご挨拶</h3>
     <div class="letter">
       <p>ONE-BALANCEに興味を持っていただき、ありがとうございます。</p>
     </div>
@@ -631,7 +646,7 @@ body:not(.paged) .chapter[id]{display:none;}
   </div>
 
   <div class="section">
-    <h3>1-4. この教科書の使い方</h3>
+    <h3 id="s-1-2" data-toc="1">1-2. この教科書の使い方</h3>
     <div class="box">
       <div class="box-ttl">📖 おすすめの読み方</div>
       <p>1. 最初は1章から順番に読んでください<br>2. 5章以降は気になる項目から見てOK<br>3. 動画は何度でも見返してください</p>
@@ -640,7 +655,7 @@ body:not(.paged) .chapter[id]{display:none;}
   </div>
 
   <div class="section">
-    <h3>1-5. ボクシングを始めたあなたへ</h3>
+    <h3 id="s-1-3" data-toc="1">1-3. ボクシングを始めたあなたへ</h3>
     <p>ボクシングは「強くなるためのもの」と思われがちですが、本当の魅力は別にあります。それは、<strong>自分と向き合える時間が持てる</strong>ということ。</p>
     <p>ジムにいる間は、仕事のことも、家族のことも、SNSのことも全部忘れられます。汗をかいて、パンチを打って、終わった頃にはスッキリしている。これが大人にとっての一番の財産です。</p>
     <p>今日からあなたも、その時間を手に入れましょう。</p>
@@ -660,7 +675,7 @@ body:not(.paged) .chapter[id]{display:none;}
   <div class="ch-line"></div>
 
   <div class="section">
-    <h3>2-1. 大人がボクシングで得られるもの3つ</h3>
+    <h3 id="s-2-1" data-toc="1">2-1. 大人がボクシングで得られるもの3つ</h3>
     <div class="box r">
       <div class="box-ttl">① 健康な体</div>
       <p>有酸素運動と筋トレが同時にできるのがボクシングの最大の魅力。3ヶ月で体が変わり始め、半年で見た目が変わります。</p>
@@ -676,7 +691,7 @@ body:not(.paged) .chapter[id]{display:none;}
   </div>
 
   <div class="section">
-    <h3>2-2. 続けられる人と続けられない人の違い</h3>
+    <h3 id="s-2-2" data-toc="1">2-2. 続けられる人と続けられない人の違い</h3>
     <p>続けられる人と続けられない人の違い、それは<strong>「自分はできる」と慢心しないこと</strong>です。</p>
     <p>ボクシングはできないことが多いスポーツです。「できる」「できない」で考えるのではなく、<strong>「やってみる」</strong>という姿勢こそが何より大事になります。</p>
     <div class="box">
@@ -686,7 +701,7 @@ body:not(.paged) .chapter[id]{display:none;}
   </div>
 
   <div class="section">
-    <h3>2-3.「上達してる気がしない時」に読むページ</h3>
+    <h3 id="s-2-3" data-toc="1">2-3.「上達してる気がしない時」に読むページ</h3>
     <p>大前提として、<strong>練習をして下手になる人はいません</strong>。「上手くなってる気がしない」と感じるのは、実はとても良い傾向です。</p>
     <p>上達は右肩上がりの斜めのラインでは進みません。<strong>階段のように上がっていく</strong>のです。一気に上手くなった後、その状態を維持する期間があり、またふとしたときに、ふわっと次の段に上る。これがボクシングの上達の法則です。</p>
     <div class="box r">
@@ -696,7 +711,7 @@ body:not(.paged) .chapter[id]{display:none;}
   </div>
 
   <div class="section">
-    <h3>2-5.「自信なくした時」に読むページ</h3>
+    <h3 id="s-2-4" data-toc="1">2-4.「自信なくした時」に読むページ</h3>
     <div class="letter">
       <p>前回の自分を超えているのか。</p>
     </div>
@@ -705,7 +720,7 @@ body:not(.paged) .chapter[id]{display:none;}
   </div>
 
   <div class="section">
-    <h3>2-6. 3ヶ月後・6ヶ月後・1年後の自分の姿</h3>
+    <h3 id="s-2-5" data-toc="1">2-5. 3ヶ月後・6ヶ月後・1年後の自分の姿</h3>
     <div class="box">
       <div class="box-ttl">📅 3ヶ月後</div>
       <p>基本が一通り終わり、ある程度のパンチが打てるようになっています。実戦にはまだ早い段階ですが、「できない技」というものはほぼなくなっている状態が多いです。<br><br>まだできないことがある方も、<strong>焦らないでください</strong>。早く覚える人で本当に上手な人は、あまり見たことがありません。ペースは案外、ゆっくりの方が良いのかもしれません。</p>
@@ -734,7 +749,7 @@ body:not(.paged) .chapter[id]{display:none;}
   <div class="ch-line"></div>
 
   <div class="section">
-    <h3>3-2. 挨拶のタイミング</h3>
+    <h3 id="s-3-1" data-toc="1">3-1. 挨拶のタイミング</h3>
     <p>ボクシングジムは「挨拶のある場所」。最初は気恥ずかしいかもしれませんが、これが一番大事なマナーです。</p>
     <div class="box">
       <div class="box-ttl">挨拶のシーン</div>
@@ -743,7 +758,7 @@ body:not(.paged) .chapter[id]{display:none;}
   </div>
 
   <div class="section">
-    <h3>3-3. タオル・水分・持ち物リスト</h3>
+    <h3 id="s-3-2" data-toc="1">3-2. タオル・水分・持ち物リスト</h3>
     <div class="box r">
       <div class="box-ttl">🎒 必須の持ち物</div>
       <ul>
@@ -765,7 +780,7 @@ body:not(.paged) .chapter[id]{display:none;}
   </div>
 
   <div class="section">
-    <h3>3-5. 練習中のNG行動</h3>
+    <h3 id="s-3-3" data-toc="1">3-3. 練習中のNG行動</h3>
     <div class="box r">
       <div class="box-ttl">⚠️ これだけは避けて</div>
       <ul>
@@ -780,7 +795,7 @@ body:not(.paged) .chapter[id]{display:none;}
   </div>
 
   <div class="section">
-    <h3>3-6. 服装の選び方</h3>
+    <h3 id="s-3-4" data-toc="1">3-4. 服装の選び方</h3>
     <div class="box">
       <div class="box-ttl">👕 トップス</div>
       <p>一番良いのは<strong>ノースリーブ</strong>。肩周りが回る感覚がしっかり出るので、肩のグルグルもよく分かります。もちろんTシャツでも問題ありません。<br><br><strong>体重を落としたい人</strong>は、少し厚着をして動きづらいけど汗をしっかりかける格好にすると、ダイエット効果が高まるのでおすすめです。</p>
@@ -817,7 +832,7 @@ body:not(.paged) .chapter[id]{display:none;}
   <div class="ch-line"></div>
 
   <div class="section">
-    <h3>4-1. 50音順 32語</h3>
+    <h3 id="s-4-1" data-toc="1">4-1. 50音順 32語</h3>
     <div class="term-grid">
       <div class="term"><div class="term-name">アッパー</div><div class="term-desc">下から突き上げるパンチ。接近戦で使う。</div></div>
       <div class="term"><div class="term-name">ウィービング</div><div class="term-desc">頭を左右に振ってパンチをかわす動き。</div></div>
@@ -868,7 +883,7 @@ body:not(.paged) .chapter[id]{display:none;}
   <div class="ch-line b"></div>
 
   <div class="section">
-    <h3 class="b">5-1. 構え方（動画で学ぶ）</h3>
+    <h3 class="b" id="s-5-1" data-toc="1">5-1. 構え方（動画で学ぶ）</h3>
     <p>ボクシングの全ての技は「構え」から始まります。正しい構えなくして、上達はありません。</p>
     <a href="https://youtu.be/gcrBsDfvkwU" target="_blank" class="video-thumb">
       <img src="https://img.youtube.com/vi/gcrBsDfvkwU/mqdefault.jpg" alt="基礎①" loading="lazy">
@@ -897,7 +912,7 @@ body:not(.paged) .chapter[id]{display:none;}
   </div>
 
   <div class="section">
-    <h3 class="b">5-2. バンテージの巻き方（動画で学ぶ）</h3>
+    <h3 class="b" id="s-5-2" data-toc="1">5-2. バンテージの巻き方（動画で学ぶ）</h3>
     <p>バンテージは拳と手首を守る大切な道具。正しく巻くことで、長く安全にボクシングを続けられます。</p>
     <a href="https://youtu.be/WEgGZ0UMREc" target="_blank" class="video-thumb">
       <img src="https://img.youtube.com/vi/WEgGZ0UMREc/mqdefault.jpg" alt="バンテージ左" loading="lazy">
@@ -936,7 +951,7 @@ body:not(.paged) .chapter[id]{display:none;}
       <p>離れても、また必ず教える。<br>迷ったら、いつでも声をかける。</p>
     </div>
 
-    <p style="font-weight:800;margin:0 0 4px;">トレーナーが見る、4つのポイント</p>
+    <p id="s-6-1" data-toc="1" data-t="トレーナーが見る、4つのポイント" style="font-weight:800;margin:0 0 4px;">トレーナーが見る、4つのポイント</p>
     <p style="font-size:12px;color:var(--text2);margin:0;">スピードは求めません。ゆっくりでOKです。</p>
     <div class="lv-eyes">
       <div class="lv-eye">① 構え<small>足幅・ガードの高さ</small></div>
@@ -945,11 +960,11 @@ body:not(.paged) .chapter[id]{display:none;}
       <div class="lv-eye">④ スムーズさ<small>打って、ガードに戻る</small></div>
     </div>
 
-    <div class="lv-sec r">ボクシング Lv.1〜10</div>
+    <div class="lv-sec r" id="s-6-2" data-toc="1" data-t="ボクシング Lv.1〜10">ボクシング Lv.1〜10</div>
     <div class="lv-list r" id="lv-box"></div>
-    <div class="lv-sec g">スパーリング Lv.11〜15</div>
+    <div class="lv-sec g" id="s-6-3" data-toc="1" data-t="スパーリング Lv.11〜15">スパーリング Lv.11〜15</div>
     <div class="lv-list g" id="lv-spar"></div>
-    <div class="lv-sec b">キックボクササイズ Lv.1〜6</div>
+    <div class="lv-sec b" id="s-6-4" data-toc="1" data-t="キックボクササイズ Lv.1〜6">キックボクササイズ Lv.1〜6</div>
     <div class="lv-list b" id="lv-kick"></div>
 
     <p class="lv-note">※ Lv.は「基本動作ができているか」の目安です。実戦での強さ（相手や経験）を約束するものではありません。<br>※ ○をつけるのは、自己採点ではなくトレーナーです。どのトレーナーでも、同じ基準で見ます。<br>※ 動画の「準備中」は、順次追加します。</p>
@@ -987,7 +1002,7 @@ body:not(.paged) .chapter[id]{display:none;}
   <div class="ch-line"></div>
 
   <div class="section">
-    <h3>8-2. Lv.別 セルフチェック</h3>
+    <h3 id="s-8-1" data-toc="1">8-1. Lv.別 セルフチェック</h3>
     <p>鏡の前で、できたらタップで○。合格・不合格はありません。<br>本当にできているかの<strong>判定はトレーナー</strong>が行います。</p>
     <div class="sc-total"><div class="sc-total-top"><span>できた数</span><span id="sc-total-n">0 / 0</span></div><div class="sc-bar"><div class="sc-bar-fill" id="sc-bar-fill"></div></div><div class="sc-total-msg" id="sc-total-msg"></div></div>
     <p class="sc-note">※ 印は、このスマホの中だけに保存されます（自分のスマホ専用）。機種変更やブラウザのデータ削除をすると消えます。</p>
@@ -995,7 +1010,7 @@ body:not(.paged) .chapter[id]{display:none;}
   </div>
 
   <div class="section">
-    <h3>8-4. 鏡の前でやるシャドー10分メニュー（家トレ）</h3>
+    <h3 id="s-8-2" data-toc="1">8-2. 鏡の前でやるシャドー10分メニュー（家トレ）</h3>
     <p>ジムに行けない日でも、家でできる10分メニュー。下の動画を見ながら一緒に動いてみてください。</p>
 
     <div style="position:relative;width:100%;aspect-ratio:16/9;margin:12px 0;border-radius:var(--r-sm);overflow:hidden;background:#000;">
@@ -1010,7 +1025,7 @@ body:not(.paged) .chapter[id]{display:none;}
   </div>
 
   <div class="section">
-    <h3>8-5. 自分の戦い方タイプ診断</h3>
+    <h3 id="s-8-3" data-toc="1">8-3. 自分の戦い方タイプ診断</h3>
     <p>「どっちが好き？」で選ぶだけ。<br>全部こたえると、タイプが出ます。</p>
     <div id="style-q"></div>
     <div class="st-result" id="style-result"></div>
@@ -1031,7 +1046,7 @@ body:not(.paged) .chapter[id]{display:none;}
   <div class="ch-line"></div>
 
   <div class="section">
-    <h3>10-1. オススメの食べ方</h3>
+    <h3 id="s-10-1" data-toc="1">10-1. オススメの食べ方</h3>
     <p>基本的には、<strong>タンパク質と炭水化物をしっかり摂ること</strong>。そして<strong>油をなるべく避けること</strong>。もし油を取るのであれば、<strong>魚から取るローファット方式</strong>でやることをお勧めします。</p>
     <div class="box">
       <div class="box-ttl">🍚 主食（炭水化物）</div>
@@ -1052,7 +1067,7 @@ body:not(.paged) .chapter[id]{display:none;}
   </div>
 
   <div class="section">
-    <h3>10-2. 避けたい食べ物</h3>
+    <h3 id="s-10-2" data-toc="1">10-2. 避けたい食べ物</h3>
     <div class="box r">
       <div class="box-ttl">⚠️ 避けるべき食べ物</div>
       <ul>
@@ -1067,7 +1082,7 @@ body:not(.paged) .chapter[id]{display:none;}
   </div>
 
   <div class="section">
-    <h3>10-3. 練習前後の食事タイミング</h3>
+    <h3 id="s-10-3" data-toc="1">10-3. 練習前後の食事タイミング</h3>
     <div class="box">
       <div class="box-ttl">⏰ 練習前（30〜60分前）</div>
       <p>軽めの炭水化物を少量。バナナ1本・おにぎり1個など。お腹いっぱいだと動けません。</p>
@@ -1083,7 +1098,7 @@ body:not(.paged) .chapter[id]{display:none;}
   </div>
 
   <div class="section">
-    <h3>10-6. 水分補給の正解</h3>
+    <h3 id="s-10-4" data-toc="1">10-4. 水分補給の正解</h3>
     <p>ボクシングは想像以上に水分を失います。脱水は集中力低下・怪我の原因になります。</p>
     <div class="box">
       <div class="box-ttl">💧 1日の水分量</div>
@@ -1096,7 +1111,7 @@ body:not(.paged) .chapter[id]{display:none;}
   </div>
 
   <div class="section">
-    <h3>10-7. サプリメントのオススメ</h3>
+    <h3 id="s-10-5" data-toc="1">10-5. サプリメントのオススメ</h3>
     <div class="box">
       <div class="box-ttl">💊 まず買うならこれ</div>
       <p><strong>プロテイン</strong>：練習前から練習後30分以内の間に摂取するとより効果的。ホエイ系がおすすめ。<br><strong>マルチビタミン</strong>：食事で不足しがちな栄養素を補う。<br><strong>EAA（推奨）</strong>：必須アミノ酸9種をバランスよく含む。BCAAより上位互換でおすすめ。<br><strong>BCAA</strong>：EAAが取れない人はこちらでもOK。</p>
@@ -1122,13 +1137,13 @@ body:not(.paged) .chapter[id]{display:none;}
 
   <p class="sv-lead">教科書を読んでいただき、<br>ありがとうございました。<br>最後に、ONE-BALANCEの<br>取り組みを紹介します。</p>
 
-  <div class="sv-tag top">ONE-BALANCE</div>
+  <div class="sv-tag top" id="s-11-1" data-toc="1" data-t="理念・ビジョン・ミッション">ONE-BALANCE</div>
   <div class="sv-box"><b>PHILOSOPHY</b><p>心と体を元気に。<br>カッコよく、素敵に。</p></div>
   <div class="sv-box"><b>VISION</b><p>日本一、始めやすく、<br>成長できる場所にする。</p></div>
   <div class="sv-box"><b>MISSION</b><p>ボクシング革命。<br>「きつい・辛い」を<br>「楽しい」に変える。</p></div>
 
   <div class="sv-main" style="--c:#DB444C;">
-    <div class="sv-tag">BOXING</div><div class="sv-logo"><img src="img/lg-gym.jpg" alt="" loading="lazy"></div>
+    <div class="sv-tag" id="s-11-2" data-toc="1" data-t="ワンバランスボクシングジム">BOXING</div><div class="sv-logo"><img src="img/lg-gym.jpg" alt="" loading="lazy"></div>
     <div class="t">ワンバランス<br>ボクシングジム</div>
     <ul class="sv-ul">
       <li><b>内容</b>フィットネス：ボクシング・キックボクササイズ</li>
@@ -1138,7 +1153,7 @@ body:not(.paged) .chapter[id]{display:none;}
   </div>
 
   <div class="sv-main" style="--c:#4a3530;">
-    <div class="sv-tag">PERSONAL</div><div class="sv-logo ot"><img src="img/lg-onetre.png" alt="" loading="lazy"></div>
+    <div class="sv-tag" id="s-11-3" data-toc="1" data-t="パーソナルジム ONE-TRE">PERSONAL</div><div class="sv-logo ot"><img src="img/lg-onetre.png" alt="" loading="lazy"></div>
     <div class="t">ONE-TRE<br>パーソナルトレーニングジム</div>
     <ul class="sv-ul">
       <li><b>形式</b>完全マンツーマン・プライベートメニュー</li>
@@ -1151,7 +1166,7 @@ body:not(.paged) .chapter[id]{display:none;}
   </div>
 
   <div class="sv-main" style="--c:#4a3530;">
-    <div class="sv-tag">SOCIAL</div><div class="sv-logo hk"><img src="img/lg-happykids.png" alt="" loading="lazy"></div>
+    <div class="sv-tag" id="s-11-4" data-toc="1" data-t="HAPPY KIDS PROJECT">SOCIAL</div><div class="sv-logo hk"><img src="img/lg-happykids.png" alt="" loading="lazy"></div>
     <div class="t">HAPPY KIDS PROJECT</div>
     <ul class="sv-ul">
       <li><b>目的</b>児童養護施設の子どもたちの自立支援</li>
@@ -1161,7 +1176,7 @@ body:not(.paged) .chapter[id]{display:none;}
     <a class="sv-btn" href="https://onebalanceyume-beep.github.io/onebalance-sponsor-partnership/happykids_partner_application.html" target="_blank" rel="noopener">パートナー申込みを見る →</a>
   </div>
 
-  <div class="sv-more">その他の取り組み</div>
+  <div class="sv-more" id="s-11-5" data-toc="1" data-t="その他の取り組み">その他の取り組み</div>
   <a class="sv-sub" href="https://onebalanceyume-beep.github.io/on-lineBOXINGreservation/lp_v3.html" target="_blank" rel="noopener"><img class="sv-ic" src="img/lg-online.jpg" alt="" loading="lazy"><div class="n">オンラインボクシングアカデミー<small>いつでもどこでも、動画で学ぶ</small></div><span class="go">見る →</span></a>
   <div class="sv-sub off"><img class="sv-ic" src="img/lg-coaching.png" alt="" loading="lazy"><div class="n">ESSENTIAL COACHING<small>自分の思いを言葉にする学び</small></div><span class="go">準備中</span></div>
   <div class="sv-sub off"><div class="n">オンラインサロン<small>挑戦を応援するコミュニティ</small></div><span class="go">準備中</span></div>
@@ -1333,10 +1348,10 @@ const LV_BOX = [
 ];
 const LV_SPAR = [
   {n:11,name:'ブロッキング（受ける）',url:PL.def},
-  {n:12,name:'ショートレンジ（接近戦）'},
+  {n:12,name:'ショートレンジ（接近戦）',url:'https://youtu.be/mw_DEZiPi8w'},
   {n:13,name:'ボディアッパー',url:'https://youtu.be/w9cjTuBFxJ4'},
   {n:14,name:'基本カウンター（右クロス・パリィ返し）',url:PL.counter},
-  {n:15,name:'スパーリング（安全ルールを守って実戦）'},
+  {n:15,name:'スパーリング（安全ルールを守って実戦）',url:'https://www.youtube.com/playlist?list=PLcRqalktuRos'},
 ];
 const LV_KICK = [
   {n:1,name:'構え・ガード・戻し',url:PL.basic},
@@ -1419,7 +1434,7 @@ function renderCard(){
   document.getElementById('mc-bar').style.width=pct+'%';
   const c={f:0,b:0,a:0}; let ans=0;
   STQ.forEach(q=>{const v=getStatus('style',q[0]); if(v){ans++;c[v]++;}});
-  let t='未診断（8-5でチェック）';
+  let t='未診断（8-3でチェック）';
   if(ans===STQ.length){const mx=Math.max(c.f,c.b,c.a);const top=['f','b','a'].filter(k=>c[k]===mx);t=STT[top.length===1?top[0]:'b'].n;}
   document.getElementById('mc-type').textContent=t;
 }
@@ -1525,16 +1540,32 @@ window.addEventListener('DOMContentLoaded', ()=>{
 
 <script>
 (function(){
+  function buildSubs(){
+    document.querySelectorAll('.home-toc .toc-item').forEach(function(a){
+      var m=/#(ch\d+)/.exec(a.getAttribute('href'));if(!m)return;
+      var ch=document.getElementById(m[1]);if(!ch)return;
+      var items=ch.querySelectorAll('[data-toc]');if(!items.length)return;
+      var d=document.createElement('div');d.className='toc-subs';
+      items.forEach(function(e){
+        var t=e.getAttribute('data-t')||e.textContent.replace(/^\s*\d+-\d+\.\s*/,'').trim();
+        var num=/^s-(\d+-\d+)$/.exec(e.id);
+        var l=document.createElement('a');l.href='#'+m[1]+':'+e.id;
+        l.textContent=(num&&e.tagName==='H3'?num[1]+' ':'')+t;d.appendChild(l);
+      });
+      a.parentNode.insertBefore(d,a.nextSibling);
+    });
+  }
   function route(){
-    var h=location.hash||'';var m=/^#(ch\d+)$/.exec(h);
+    var h=location.hash||'';var m=/^#(ch\d+)(?::(s-[\w-]+))?$/.exec(h);
     document.querySelectorAll('.chapter.on').forEach(function(e){e.classList.remove('on');});
     var t=m&&document.getElementById(m[1]);
     if(t){t.classList.add('on');document.body.classList.add('paged');}
     else{document.body.classList.remove('paged');}
     window.scrollTo(0,0);
+    if(t&&m[2]){var e=document.getElementById(m[2]);if(e)setTimeout(function(){e.scrollIntoView();window.scrollBy(0,-12);},30);}
   }
   window.addEventListener('hashchange',route);
-  route();
+  buildSubs();route();
 })();
 </script>
 </body>
