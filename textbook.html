@@ -483,6 +483,15 @@ body{background:#fff;}
 .st-name{font-weight:900;font-style:italic;font-size:30px;margin:6px 0;}
 .st-desc{font-weight:700;font-size:14px;line-height:1.7;}
 .st-cnt{margin-top:12px;font-size:12px;font-weight:700;color:#555;}
+
+/* マイカード */
+.mycard{margin:0 8px 24px 0;border:3px solid #111;background:#fff;box-shadow:8px 8px 0 #DD0B1B;padding:16px;}
+.mc-lab{font-weight:900;font-style:italic;color:#DD0B1B;letter-spacing:2px;font-size:13px;}
+.mc-name input{width:100%;box-sizing:border-box;border:0;border-bottom:3px solid #111;font:inherit;font-weight:900;font-size:22px;padding:6px 0;background:transparent;border-radius:0;color:#111;}
+.mc-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-weight:700;font-size:13px;}
+.mc-row b{font-size:17px;font-weight:900;}
+.mycard .sc-bar{margin-top:8px;}
+.mc-note{margin-top:8px;font-size:11px;font-weight:700;color:#555;}
 </style>
 </head>
 <body>
@@ -548,6 +557,15 @@ body{background:#fff;}
   <div class="ch-ttl">目次</div>
   <div class="ch-sub">Table of Contents</div>
   <div class="ch-line"></div>
+
+  <div class="mycard">
+    <div class="mc-lab">MY CARD</div>
+    <div class="mc-name"><input id="mc-name" type="text" maxlength="12" placeholder="なまえを入力" autocomplete="off"></div>
+    <div class="mc-row"><span>タイプ</span><b id="mc-type">未診断（8-5でチェック）</b></div>
+    <div class="mc-row"><span>達成</span><b id="mc-pct">0%</b></div>
+    <div class="sc-bar"><div class="sc-bar-fill" id="mc-bar"></div></div>
+    <div class="mc-note">自分のスマホ専用。開くたびに、今の達成が出ます。</div>
+  </div>
 
   <div class="toc-grid">
     <a href="#ch1" class="toc-item"><div class="toc-num">1</div><div class="toc-info"><div class="toc-name">はじめに</div><div class="toc-desc">代表挨拶・教科書の使い方</div></div><div class="toc-arrow">→</div></a>
@@ -967,11 +985,10 @@ body{background:#fff;}
     <h3>8-4. 鏡の前でやるシャドー10分メニュー（家トレ）</h3>
     <p>ジムに行けない日でも、家でできる10分メニュー。下の動画を見ながら一緒に動いてみてください。</p>
 
-    <div style="background:#f5f5f5;border:2px dashed #ccc;border-radius:var(--r-sm);padding:40px 20px;text-align:center;margin:12px 0;">
-      <div style="font-size:32px;margin-bottom:8px;">🎬</div>
-      <div style="font-size:14px;font-weight:700;color:#888;margin-bottom:4px;">動画準備中</div>
-      <div style="font-size:11px;color:#aaa;">完成次第、ここに掲載します</div>
+    <div style="position:relative;width:100%;aspect-ratio:16/9;margin:12px 0;border-radius:var(--r-sm);overflow:hidden;background:#000;">
+      <iframe src="https://www.youtube.com/embed/videoseries?list=PLI_d7lLz70rI" title="自主トレ お家でボクシング" style="position:absolute;inset:0;width:100%;height:100%;border:0;" loading="lazy" allow="accelerometer;encrypted-media;picture-in-picture" allowfullscreen></iframe>
     </div>
+    <p style="text-align:center;margin:0 0 12px;"><a class="lv-link" href="https://www.youtube.com/playlist?list=PLI_d7lLz70rI" target="_blank" rel="noopener">▶ YouTubeで開く</a></p>
 
     <div class="box">
       <div class="box-ttl">💡 家トレのコツ</div>
@@ -1288,9 +1305,9 @@ function updateCheckMeter(){ return; /* 旧：点数メーター廃止 */
 const PL = {basic:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX2-Uds0M723ZXstza-qnrhK', step:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX0AWS33RDigJTACi6Dfu-XO', def:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX1DGpbcr2Prh4lUOuhXp5KJ', mass:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX0Wv1txthbYTIEvaroAaRF0', counter:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX0hbU1jPJxY_ifrFwU-_oVa'};
 const LV_BOX = [
   {n:1,name:'構え・ガード・戻し',url:PL.basic},
-  {n:2,name:'ジャブ',url:'https://youtu.be/Aqvc5L3u1so',hi:1,img:'lv2_jab',pt:'鼻の高さに、まっすぐ。構えは崩さない。'},
-  {n:3,name:'ストレート（ワンツー）',url:'https://youtu.be/KNTLVDEeVvk',hi:1,tag:'ここで一旦離れる',img:'lv3_onetwo',pt:'ジャブから、そのまま右。足をひねる。槍のように刺す。バランスは崩さない。'},
-  {n:4,name:'ステップ（前後）',url:'https://youtu.be/AY_WR3gSufo',img:'lv4_step'},
+  {n:2,name:'ジャブ',url:'https://youtu.be/Aqvc5L3u1so',hi:1,pt:'鼻の高さに、まっすぐ。構えは崩さない。'},
+  {n:3,name:'ストレート（ワンツー）',url:'https://youtu.be/KNTLVDEeVvk',hi:1,tag:'ここで一旦離れる',pt:'ジャブから、そのまま右。足をひねる。槍のように刺す。バランスは崩さない。'},
+  {n:4,name:'ステップ（前後）',url:'https://youtu.be/AY_WR3gSufo',pt:'足幅を変えずに、前後にスムーズに動く。'},
   {n:5,name:'フック（左右）',url:'https://youtu.be/qi6s86i6qL8'},
   {n:6,name:'アッパー（左右）',url:'https://youtu.be/wmzNv_7lhA0'},
   {n:7,name:'サイドステップ（左右）',url:PL.step},
@@ -1308,7 +1325,7 @@ const LV_SPAR = [
 const LV_KICK = [
   {n:1,name:'構え・ガード・戻し',url:PL.basic},
   {n:2,name:'ジャブ・ストレート',hi:1,url:'https://youtu.be/Aqvc5L3u1so'},
-  {n:3,name:'ミドルキック',hi:1,tag:'ここで一旦離れる'},
+  {n:3,name:'ミドルキック',hi:1,tag:'ここで一旦離れる',pt:'腰を回して、バランスを崩さずに蹴る。'},
   {n:4,name:'フック・アッパー',url:'https://youtu.be/qi6s86i6qL8'},
   {n:5,name:'膝蹴り'},
   {n:6,name:'フットワーク＋パンチ・キックのコンボ'},
@@ -1316,12 +1333,12 @@ const LV_KICK = [
 function renderLvList(id, items){
   const el = document.getElementById(id);
   if(!el) return;
-  el.innerHTML = items.map(c=>`<div class="lv-wrap"><div class="lv-row${c.hi?' hi':''}${c.img?' has':''}" ${c.img?'onclick="this.parentNode.classList.toggle(\'open\')"':''}>
+  el.innerHTML = items.map(c=>`<div class="lv-wrap"><div class="lv-row${c.hi?' hi':''}${(c.img||c.pt)?' has':''}" ${(c.img||c.pt)?'onclick="this.parentNode.classList.toggle(\'open\')"':''}>
     <div class="lv-badge">Lv.${c.n}</div>
     <div class="lv-name">${c.name}${c.tag?`<span class="lv-tag">${c.tag}</span>`:''}</div>
     ${c.url?`<a class="lv-link" href="${c.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">▶ 動画</a>`:`<span class="lv-link" style="opacity:.45;border-style:dashed;">準備中</span>`}
-    ${c.img?'<span class="lv-arrow">▼</span>':''}
-  </div>${c.img?`<div class="lv-detail"><img src="img/${c.img}.jpg" alt="${c.name}" loading="lazy">${c.pt?`<div class="lv-one">${c.pt}</div>`:''}<div class="lv-pts-t">トレーナーが見る4つのポイント</div><div class="lv-pts"><div><b>1</b>構え</div><div><b>2</b>角度</div><div><b>3</b>軌道</div><div><b>4</b>スムーズさ</div></div></div>`:''}</div>`).join('');
+    ${(c.img||c.pt)?'<span class="lv-arrow">▼</span>':''}
+  </div>${(c.img||c.pt)?`<div class="lv-detail">${c.img?`<img src="img/${c.img}.jpg" alt="${c.name}" loading="lazy">`:''}${c.pt?`<div class="lv-one">${c.pt}</div>`:''}<div class="lv-pts-t">トレーナーが見る4つのポイント</div><div class="lv-pts"><div><b>1</b>構え</div><div><b>2</b>角度</div><div><b>3</b>軌道</div><div><b>4</b>スムーズさ</div></div></div>`:''}</div>`).join('');
 }
 function renderCurriculum(){
   renderLvList('lv-box', LV_BOX);
@@ -1377,6 +1394,28 @@ document.addEventListener('click',function(e){
   const o=e.target.closest('.st-opt'); if(!o) return;
   e.preventDefault(); setStatus('style',o.dataset.q,o.dataset.v); renderStyle();
 });
+
+function renderCard(){
+  const n=document.getElementById('mc-name'); if(!n) return;
+  const all=SC.reduce((a,g)=>a+g.items.length,0), done=SC.reduce((a,g)=>a+g.items.filter(i=>getStatus('check',i[0])==='o').length,0);
+  const pct=Math.round(done/all*100);
+  document.getElementById('mc-pct').textContent=pct+'%（'+done+' / '+all+'）';
+  document.getElementById('mc-bar').style.width=pct+'%';
+  const c={f:0,b:0,a:0}; let ans=0;
+  STQ.forEach(q=>{const v=getStatus('style',q[0]); if(v){ans++;c[v]++;}});
+  let t='未診断（8-5でチェック）';
+  if(ans===STQ.length){const mx=Math.max(c.f,c.b,c.a);const top=['f','b','a'].filter(k=>c[k]===mx);t=STT[top.length===1?top[0]:'b'].n;}
+  document.getElementById('mc-type').textContent=t;
+}
+(function(){
+  document.addEventListener('DOMContentLoaded',function(){
+    const n=document.getElementById('mc-name'); if(!n) return;
+    try{n.value=localStorage.getItem('tb_myname')||'';}catch(e){}
+    n.addEventListener('input',()=>{try{localStorage.setItem('tb_myname',n.value);}catch(e){}});
+    renderCard();
+  });
+  document.addEventListener('click',()=>setTimeout(renderCard,0));
+})();
 function renderChecks(){
   const list = document.getElementById('check-list');
   const all=SC.reduce((a,g)=>a+g.items.length,0), done=SC.reduce((a,g)=>a+g.items.filter(i=>getStatus('check',i[0])==='o').length,0);
