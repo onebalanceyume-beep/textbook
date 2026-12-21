@@ -215,6 +215,39 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:
 .lv-pts div{background:#fff7f8;border-radius:10px;padding:8px 2px;text-align:center;font-size:11px;font-weight:800;}
 .lv-pts b{display:block;width:22px;height:22px;line-height:22px;margin:0 auto 4px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;}
 .lv-note{font-size:11px;color:var(--text2);line-height:1.7;margin-top:14px;}
+/* ===== ch6 retro slash ===== */
+#ch6{--k:#4a3530;--cr:#FBF3E0;--ac:#DB444C;font-family:"Helvetica Neue",Helvetica,Arial,"Hiragino Sans",sans-serif;}
+#ch6 .section{background:var(--cr);background-image:radial-gradient(rgba(120,80,40,.10) 1px,transparent 1.5px);background-size:5px 5px;padding:16px 14px 20px;border-radius:0;}
+#ch6 .lv-intro{background:var(--ac);border:0;border-radius:0;color:var(--cr);padding:22px 16px 34px;margin:-16px -14px 14px;clip-path:polygon(0 0,100% 0,100% 88%,0 100%);background-image:radial-gradient(rgba(243,231,205,.18) 2px,transparent 2.5px);background-size:9px 9px;}
+#ch6 .lv-intro b.big{color:var(--cr);font-size:17px;font-weight:900;font-style:italic;text-shadow:2px 2px 0 var(--k);}
+#ch6 .lv-intro p{color:var(--cr);font-weight:700;}
+#ch6 .lv-eye{background:#fff8e6;border:2.5px solid var(--k);border-radius:0;box-shadow:3px 3px 0 var(--ac);font-weight:900;}
+#ch6 .lv-sec{border-radius:0;background:none!important;color:var(--ac);font-size:22px;font-weight:900;font-style:italic;padding:0;margin:26px 4px 10px;}
+#ch6 .lv-sec.g{color:#6F6F6F;}#ch6 .lv-sec.b{color:#5BB9CD;}
+#ch6 .lv-list{gap:12px;}
+#ch6 .lv-row{background:#fff8e6;border:3px solid var(--k);border-radius:0;transform:skewX(-6deg);box-shadow:5px 5px 0 var(--ac);padding:0 0 0 0;gap:0;margin:0 6px 0 0;align-items:stretch;}
+#ch6 .lv-list.g .lv-row{box-shadow:5px 5px 0 #6F6F6F;}#ch6 .lv-list.b .lv-row{box-shadow:5px 5px 0 #5BB9CD;}
+#ch6 .lv-row>*{transform:skewX(6deg);}
+#ch6 .lv-badge{background:none!important;color:var(--ac);font-size:22px;font-style:italic;font-weight:900;min-width:76px;text-align:left;padding-left:10px!important;border-radius:0;padding:12px 0;align-self:center;}
+#ch6 .lv-list.g .lv-badge{color:#6F6F6F;}#ch6 .lv-list.b .lv-badge{color:#3fa3b8;}
+#ch6 .lv-name{font-size:15px;font-weight:900;padding:12px 0;align-self:center;}
+#ch6 .lv-link{background:var(--ac);color:#fff;border:0;border-radius:0;font-weight:900;align-self:stretch;display:flex;align-items:center;transform:none!important;padding:0 12px;}
+#ch6 .lv-list.g .lv-link{background:#6F6F6F;}#ch6 .lv-list.b .lv-link{background:#5BB9CD;}
+#ch6 .lv-link[style]{background:transparent;color:var(--k);border:2px dashed var(--k);margin:8px 6px;align-self:center;}
+#ch6 .lv-arrow{align-self:center;padding:0 10px;color:var(--k);}
+#ch6 .lv-row.hi{background:var(--ac);color:#fff;box-shadow:5px 5px 0 var(--k);}
+#ch6 .lv-row.hi .lv-badge{color:#fff;}#ch6 .lv-row.hi .lv-arrow{color:#fff;}
+#ch6 .lv-row.hi .lv-link{background:#fff;color:var(--ac);}
+#ch6 .lv-list.b .lv-row.hi{background:#5BB9CD;}#ch6 .lv-list.b .lv-row.hi .lv-link{color:#3fa3b8;}
+#ch6 .lv-tag{background:#fff;color:var(--ac);border:0;border-radius:0;transform:rotate(-2deg);}
+#ch6 .lv-detail{background:#fff8e6;border:3px solid var(--k);border-top:0;border-radius:0;margin:-4px 6px 0 6px;}
+#ch6 .lv-wrap.open .lv-row{border-radius:0;}
+#ch6 .lv-detail img{display:none;}
+#ch6 .lv-one{background:none;border:0;padding:0;font-weight:900;font-size:14px;}
+#ch6 .lv-pts div{font-size:10px;background:var(--ac);color:#fff;border-radius:0;font-weight:900;}
+#ch6 .lv-pts b{background:#fff;color:var(--ac);}
+#ch6 .lv-note{color:var(--k);}
+
 
 /* カリキュラム（旧） */
 .curr-grid{display:grid;gap:10px;}
@@ -686,8 +719,8 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:
 
   <div class="section">
     <div class="lv-intro">
-      <b class="big">最初は、トレーナーが横で一緒に。<br>できたら「一旦」離れて見守ります。</b>
-      <p>ボクシングはジャブ・ワンツー、キックボクササイズはジャブ・ストレート・ミドルキックがスムーズにできたら、トレーナーは一旦離れます。<b>離れても、また必ず教えます。</b>ひとりで練習して、迷ったらいつでも声をかけてください。</p>
+      <b class="big">最初は、横で一緒に。<br>できたら、一旦離れる。</b>
+      <p>離れても、また必ず教える。<br>迷ったら、いつでも声をかける。</p>
     </div>
 
     <p style="font-weight:800;margin:0 0 4px;">トレーナーが見る、4つのポイント</p>
@@ -1108,8 +1141,8 @@ function updateCheckMeter(){
 const PL = {basic:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX2-Uds0M723ZXstza-qnrhK', step:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX0AWS33RDigJTACi6Dfu-XO', def:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX1DGpbcr2Prh4lUOuhXp5KJ', mass:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX0Wv1txthbYTIEvaroAaRF0', counter:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX0hbU1jPJxY_ifrFwU-_oVa'};
 const LV_BOX = [
   {n:1,name:'構え・ガード・戻し',url:PL.basic},
-  {n:2,name:'ジャブ',url:'https://youtu.be/Aqvc5L3u1so',hi:1,img:'lv2_jab',pt:'鼻の高さに、まっすぐ。構えを崩さずに打つ。'},
-  {n:3,name:'ストレート（ワンツー）',url:'https://youtu.be/KNTLVDEeVvk',hi:1,tag:'ここで一旦離れる',img:'lv3_onetwo',pt:'ジャブからそのまま、右ストレート。足をしっかりひねる。槍のように、まっすぐ刺す。バランスを崩さずに打つ。'},
+  {n:2,name:'ジャブ',url:'https://youtu.be/Aqvc5L3u1so',hi:1,img:'lv2_jab',pt:'鼻の高さに、まっすぐ。構えは崩さない。'},
+  {n:3,name:'ストレート（ワンツー）',url:'https://youtu.be/KNTLVDEeVvk',hi:1,tag:'ここで一旦離れる',img:'lv3_onetwo',pt:'ジャブから、そのまま右。足をひねる。槍のように刺す。バランスは崩さない。'},
   {n:4,name:'ステップ（前後）',url:'https://youtu.be/AY_WR3gSufo',img:'lv4_step'},
   {n:5,name:'フック（左右）',url:'https://youtu.be/qi6s86i6qL8'},
   {n:6,name:'アッパー（左右）',url:'https://youtu.be/wmzNv_7lhA0'},
