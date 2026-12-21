@@ -10,7 +10,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="format-detection" content="telephone=no">
-<title>One-BALANCE ボクシング教科書</title>
+<title>ONE-BALANCE ボクシング教科書</title>
 <style>
 :root{
   --red:#DB444C;--red-dark:#C0392B;--red-light:#fff0f0;--red-pale:#fff8f8;
@@ -354,6 +354,36 @@ body{background:var(--cr);font-family:var(--sans);color:var(--k);}
 .profile-role{background:var(--red);color:#fff;border:0;border-radius:0;transform:skewX(-8deg);font-weight:900;}
 .profile-name{font-size:34px;font-weight:900;font-style:italic;letter-spacing:-1px;text-shadow:2px 2px 0 rgba(219,68,76,.35);}
 .profile-name-en{font-weight:700;color:var(--red);}
+
+/* 余白・ch11 */
+.chapter{padding:0 16px 30px;}
+.ch-head{margin:0 -32px 22px;}
+@media(min-width:768px){.chapter{padding:0 28px 36px;}.ch-head{margin:0 -60px 28px;}}
+@media(min-width:1024px){.ch-head{margin:0 -68px 28px;}}
+.section p,.sv-lead{line-height:2;}
+.section{margin-bottom:30px;}
+.sv-lead{font-size:14px;font-weight:700;margin:0 0 22px;color:var(--k);}
+.sv-main{background:var(--cr2);border:3px solid var(--k);border-radius:0;box-shadow:6px 6px 0 var(--c);padding:20px 18px 22px;margin:0 8px 28px 0;}
+.sv-tag{display:inline-block;background:var(--c);color:#fff;font-size:10px;font-weight:900;letter-spacing:3px;padding:3px 10px;transform:skewX(-8deg);margin-bottom:10px;}
+.sv-main .t{font-size:20px;font-weight:900;font-style:italic;color:var(--k);display:block;margin-bottom:12px;}
+.sv-ul{list-style:none;margin:0 0 16px;padding:0;}
+.sv-ul li{font-size:14px;font-weight:700;line-height:1.7;padding:10px 0;border-top:2px solid var(--k);}
+.sv-ul li:first-child{border-top:0;padding-top:0;}
+.sv-ul li b{display:block;font-size:11px;font-weight:900;letter-spacing:3px;color:var(--c);margin-bottom:2px;}
+.sv-btn{border-radius:0;background:var(--c);border:3px solid var(--k);padding:14px;}
+.sv-more{font-size:13px;font-weight:900;letter-spacing:4px;color:var(--red);margin:34px 0 12px;}
+.sv-sub{background:var(--cr2);border:3px solid var(--k);border-radius:0;padding:14px;margin:0 6px 12px 0;box-shadow:4px 4px 0 var(--red);}
+.sv-sub .go{color:var(--red);font-weight:900;}
+.sv-sub.off{box-shadow:none;border-style:dashed;}
+
+.sv-btn{display:block;text-align:center;color:#fff!important;text-decoration:none;font-weight:900;font-size:14px;}
+.sv-sub{display:flex;align-items:center;gap:10px;color:var(--k);text-decoration:none;}
+.sv-sub .n{flex:1;font-size:14px;font-weight:900;line-height:1.5;}
+.sv-sub .n small{display:block;font-size:11px;font-weight:700;color:var(--k);opacity:.7;margin-top:3px;}
+.sv-sub .go{font-size:12px;white-space:nowrap;}
+#ch11 .ch-head .ch-ttl{font-size:clamp(22px,6.4vw,34px);}
+.cover-vol{letter-spacing:3px;}
+.sv-main .t{font-size:clamp(16px,4.6vw,20px);}
 </style>
 </head>
 <body>
@@ -362,7 +392,7 @@ body{background:var(--cr);font-family:var(--sans);color:var(--k);}
 
 <aside class="sidebar">
   <div class="sidebar-logo">
-    <img src="logo.jpg" alt="One-BALANCE BOXING GYM" onerror="this.style.display='none'">
+    <img src="logo.jpg" alt="ONE-BALANCE BOXING GYM" onerror="this.style.display='none'">
   </div>
   <div class="sidebar-title">CONTENTS</div>
   <ul class="sidebar-nav">
@@ -383,7 +413,7 @@ body{background:var(--cr);font-family:var(--sans);color:var(--k);}
 <main class="main">
 
 <header class="mb-header">
-  <img src="logo.jpg" alt="One-BALANCE" onerror="this.style.display='none'">
+  <img src="logo.jpg" alt="ONE-BALANCE" onerror="this.style.display='none'">
   <button class="mb-menu" onclick="document.getElementById('mb-toc').classList.add('open')">目次 ☰</button>
 </header>
 
@@ -407,11 +437,11 @@ body{background:var(--cr);font-family:var(--sans);color:var(--k);}
 </div>
 
 <div class="cover" id="top">
-  <div class="cover-vol">VOL.1</div>
-  <div class="cover-logo"><img src="logo.jpg" alt="One-BALANCE BOXING GYM"></div>
+  <div class="cover-vol">ONE-BALANCE ORIGINAL ・ VOL.1</div>
+  <div class="cover-logo"><img src="logo.jpg" alt="ONE-BALANCE BOXING GYM"></div>
   <div class="cover-ttl">ボクシング教科書</div>
   <div class="cover-sub">大人になってはじめる人のための<br>ボクシング革命の一冊</div>
-  <div class="cover-foot">One-BALANCE BOXING GYM</div>
+  <div class="cover-foot">ONE-BALANCE BOXING GYM</div>
 </div>
 
 <div class="chapter">
@@ -430,7 +460,7 @@ body{background:var(--cr);font-family:var(--sans);color:var(--k);}
     <a href="#ch7" class="toc-item"><div class="toc-num b">7</div><div class="toc-info"><div class="toc-name">技術別マスター</div><div class="toc-desc">22カテゴリ動画集</div></div><div class="toc-arrow">→</div></a>
     <a href="#ch8" class="toc-item"><div class="toc-num">8</div><div class="toc-info"><div class="toc-name">上達のヒント</div><div class="toc-desc">自己診断・家トレ動画</div></div><div class="toc-arrow">→</div></a>
     <a href="#ch10" class="toc-item"><div class="toc-num">10</div><div class="toc-info"><div class="toc-name">食事・体づくり</div><div class="toc-desc">食事・水分・サプリ</div></div><div class="toc-arrow">→</div></a>
-    <a href="#ch11" class="toc-item"><div class="toc-num g">11</div><div class="toc-info"><div class="toc-name">サービス案内</div><div class="toc-desc">One-BALANCEの取り組み</div></div><div class="toc-arrow">→</div></a>
+    <a href="#ch11" class="toc-item"><div class="toc-num g">11</div><div class="toc-info"><div class="toc-name">サービス案内</div><div class="toc-desc">ONE-BALANCEの取り組み</div></div><div class="toc-arrow">→</div></a>
   </div>
 </div>
 
@@ -462,13 +492,17 @@ body{background:var(--cr);font-family:var(--sans);color:var(--k);}
   <div class="section" style="margin-top:32px;">
     <h3>1-3. 代表からのご挨拶</h3>
     <div class="letter">
-      <p>One-BALANCEに興味を持っていただき、ありがとうございます。</p>
+      <p>ONE-BALANCEに興味を持っていただき、ありがとうございます。</p>
     </div>
     <p>大人になってからボクシングを始められた方が、どうやったらカッコよくボクシングができるかな——僕はずっとそれを考えてきました。</p>
-    <p>僕自身、ボクシングを始めたばかりの頃は、何もわからなくて、何をやればいいのかも見えなくて、不安でいっぱいだったことを今でも思い出します。あの時の自分のような方々のために、その問題を少しでも解消できればと、この『ワンバランスボクシング教科書』を作りました。</p>
+    <p>僕自身、ボクシングを始めたばかりの頃は、何もわからなくて、何をやればいいのかも見えなくて、不安でいっぱいだったことを今でも思い出します。あの時の自分のような方々のために、その問題を少しでも解消できればと、この『ONE-BALANCE ボクシング教科書』を作りました。</p>
     <p>もちろん、僕の言っていることが全てではありません。ただ、センスがない中でコツコツとやってきた僕だからこそ、誰にでも実現可能なレベルまで落とし込んだ教科書になっていると思います。センスとか才能とか、そういうものは一切関係ありません。</p>
-    <p>One-BALANCEのミッションは「ボクシング革命を起こす」こと。「厳しい」「きつい」というボクシングのイメージを「楽しい」に変えていく。これが僕らの使命です。</p>
+    <p>ONE-BALANCEのビジョンは、日本一、始めやすく、成長できる場所にすること。</p>
+    <p>ミッションは「ボクシング革命を起こす」こと。「厳しい」「きつい」というボクシングのイメージを「楽しい」に変えていく。これが僕らの使命です。</p>
     <p>そして「心と体を元気に、カッコよく、素敵に」という理念を叶えながら、ボクシング革命を起こしていきます。</p>
+    <p>ボクシングは、できないことと向き合うスポーツだと思っています。なかなかできない。その連続です。動きは地味で、派手ではありません。簡単にできることでもありません。</p>
+    <p>でも、コツコツ続けると、少しずつ自分の形になっていく。継続は力なり。本当にびっくりするくらい、自己成長します。ボクシングと自分自身は、イコールで現れやすいものだと、僕は思っています。</p>
+    <p>だからこそ、できないことと向き合う。この教科書を通して、みんなが少しでもできるようにお手伝いできたら、最高です。</p>
     <p>今この教科書を読んでくださっている方が、できなかったことができるようになって、自信がついていったり、強くなっていただけたら、これほど嬉しいことはありません。</p>
     <div class="letter-sign">代表トレーナー　長尾</div>
   </div>
@@ -479,7 +513,7 @@ body{background:var(--cr);font-family:var(--sans);color:var(--k);}
       <div class="box-ttl">📖 おすすめの読み方</div>
       <p>1. 最初は1章から順番に読んでください<br>2. 5章以降は気になる項目から見てOK<br>3. 動画は何度でも見返してください</p>
     </div>
-    <p>この教科書は、One-BALANCEで学ぶ全ての知識をまとめた一冊です。読み物として読んでもよし、辞書のように使ってもよし、好きな使い方をしてください。</p>
+    <p>この教科書は、ONE-BALANCEで学ぶ全ての知識をまとめた一冊です。読み物として読んでもよし、辞書のように使ってもよし、好きな使い方をしてください。</p>
   </div>
 
   <div class="section">
@@ -957,86 +991,58 @@ body{background:var(--cr);font-family:var(--sans);color:var(--k);}
 
 <div class="chapter" id="ch11">
   <div class="ch-num g">CHAPTER 11</div>
-  <div class="ch-ttl">One-BALANCEのサービス案内</div>
+  <div class="ch-ttl">ONE-BALANCEのサービス案内</div>
   <div class="ch-sub">SERVICES</div>
   <div class="ch-line g"></div>
 
-  <p style="font-size:13px;line-height:1.9;color:var(--text2);margin-bottom:20px;">教科書を読んでいただきありがとうございました。最後に、One-BALANCEの取り組みを紹介します。</p>
+  <p class="sv-lead">教科書を読んでいただき、ありがとうございました。<br>最後に、ONE-BALANCEの取り組みを紹介します。</p>
 
-  <div style="background:white;border:1px solid #eee;border-radius:var(--r);padding:24px 16px;margin-bottom:16px;text-align:center;">
-    <div style="font-size:10px;font-weight:800;color:var(--text2);letter-spacing:3px;margin-bottom:6px;">— OUR PHILOSOPHY —</div>
-    <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:18px;">三方よし</div>
-    <svg viewBox="0 0 360 320" style="width:100%;max-width:340px;height:auto;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="135" cy="135" r="80" fill="#DB444C" opacity="0.55"/>
-      <circle cx="225" cy="135" r="80" fill="#5BB9CD" opacity="0.55"/>
-      <circle cx="180" cy="210" r="80" fill="#F39C12" opacity="0.55"/>
-      <text x="80" y="80" font-size="16" font-weight="800" fill="#C0392B" text-anchor="middle" font-family="Hiragino Sans, sans-serif">自分</text>
-      <text x="80" y="98" font-size="9" fill="#993333" text-anchor="middle" letter-spacing="2" font-family="Hiragino Sans, sans-serif">SELF</text>
-      <text x="280" y="80" font-size="16" font-weight="800" fill="#3a8a9c" text-anchor="middle" font-family="Hiragino Sans, sans-serif">人</text>
-      <text x="280" y="98" font-size="9" fill="#3a8a9c" text-anchor="middle" letter-spacing="2" font-family="Hiragino Sans, sans-serif">OTHERS</text>
-      <text x="180" y="295" font-size="16" font-weight="800" fill="#a87810" text-anchor="middle" font-family="Hiragino Sans, sans-serif">社会</text>
-      <text x="180" y="313" font-size="9" fill="#a87810" text-anchor="middle" letter-spacing="2" font-family="Hiragino Sans, sans-serif">SOCIETY</text>
-      <circle cx="180" cy="170" r="42" fill="white" stroke="#1c1c1e" stroke-width="0.8"/>
-      <text x="180" y="166" font-size="9" font-weight="800" fill="#DB444C" text-anchor="middle" font-family="Hiragino Sans, sans-serif">One-BALANCE</text>
-      <text x="180" y="180" font-size="8" fill="#666" text-anchor="middle" font-family="Hiragino Sans, sans-serif">心と体を元気に</text>
-      <text x="180" y="192" font-size="8" fill="#666" text-anchor="middle" font-family="Hiragino Sans, sans-serif">カッコよく、素敵に</text>
-    </svg>
-    <div style="font-size:12px;color:var(--text2);line-height:1.9;margin-top:16px;">自分が良くなり、関わる人が良くなり、社会も良くなる。<br>3つが重なる中心に、One-BALANCEがあります。</div>
+  <div class="sv-main" style="--c:#DB444C;">
+    <div class="sv-tag">ONE-BALANCE</div>
+    <div class="t">理念・ビジョン・ミッション</div>
+    <ul class="sv-ul">
+      <li><b>理念</b>心と体を元気に。カッコよく、素敵に。</li>
+      <li><b>ビジョン</b>日本一、始めやすく、成長できる場所にする。</li>
+      <li><b>ミッション</b>ボクシング革命。「きつい・辛い」を「楽しい」に変える。</li>
+    </ul>
   </div>
 
-  <div style="background:linear-gradient(135deg,#fff8f8,#f4fbfc);border:1px solid #f5e0e2;border-radius:var(--r);padding:16px;margin-bottom:20px;">
-    <div style="font-size:11px;font-weight:800;color:var(--text2);letter-spacing:2px;margin-bottom:12px;text-align:center;">— One-BALANCEの世界観 —</div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;text-align:center;">
-      <div style="background:white;border-radius:8px;padding:8px 4px;"><span class="svc-genre physical" style="margin:0 0 4px 0;display:block;">フィジカル</span><div style="font-size:10px;color:var(--text2);">体・行動</div></div>
-      <div style="background:white;border-radius:8px;padding:8px 4px;"><span class="svc-genre technique" style="margin:0 0 4px 0;display:block;">テクニック</span><div style="font-size:10px;color:var(--text2);">技術・知識</div></div>
-      <div style="background:white;border-radius:8px;padding:8px 4px;"><span class="svc-genre mental" style="margin:0 0 4px 0;display:block;">メンタル</span><div style="font-size:10px;color:var(--text2);">心・思考</div></div>
-      <div style="background:white;border-radius:8px;padding:8px 4px;"><span class="svc-genre social" style="margin:0 0 4px 0;display:block;">社会貢献</span><div style="font-size:10px;color:var(--text2);">他者・社会</div></div>
-      <div style="background:white;border-radius:8px;padding:8px 4px;"><span class="svc-genre community" style="margin:0 0 4px 0;display:block;">コミュニティ</span><div style="font-size:10px;color:var(--text2);">仲間・繋がり</div></div>
-    </div>
-    <div style="font-size:11px;color:var(--text2);text-align:center;margin-top:10px;line-height:1.7;">心と体を元気に、カッコよく、素敵に。<br>ボクシング革命を起こすための5つの軸。</div>
+  <div class="sv-main" style="--c:#DB444C;">
+    <div class="sv-tag">BOXING</div>
+    <div class="t">ONE-BALANCEボクシングジム</div>
+    <ul class="sv-ul">
+      <li><b>内容</b>ボクシング・キックボクササイズ・仲間・大会</li>
+    </ul>
+    <a class="sv-btn" href="https://www.one-balance.jp" target="_blank" rel="noopener">体験・詳細を見る →</a>
   </div>
 
-  <style>
-.sv-main{background:white;border-radius:16px;padding:16px;margin-bottom:14px;border:2px solid var(--c);box-shadow:0 2px 0 var(--c);}
-.sv-main .t{font-size:17px;font-weight:900;color:var(--text);display:flex;align-items:center;gap:8px;}
-.sv-main .t i{font-style:normal;font-size:26px;}
-.sv-main .s{font-size:12px;color:var(--text2);margin:6px 0 12px;font-weight:700;}
-.sv-4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0;}
-.sv-4 div{background:#fff7f8;border-radius:12px;padding:10px 2px;text-align:center;font-size:11px;font-weight:800;color:var(--text);}
-.sv-4 div b{display:block;font-size:24px;margin-bottom:2px;}
-.sv-3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0;}
-.sv-3 div{background:#fff7f8;border-radius:12px;padding:10px 2px;text-align:center;font-size:10px;letter-spacing:-.5px;font-weight:800;}
-.sv-3 div b{display:block;font-size:24px;margin-bottom:2px;}
-.sv-btn{display:block;text-align:center;background:var(--c);color:#fff;font-weight:800;font-size:14px;padding:12px;border-radius:10px;text-decoration:none;}
-.sv-sub{display:flex;align-items:center;gap:10px;background:white;border:1px solid #eee;border-radius:12px;padding:12px;margin-bottom:8px;text-decoration:none;color:var(--text);}
-.sv-sub i{font-style:normal;font-size:24px;}
-.sv-sub .n{font-size:13px;font-weight:800;flex:1;}
-.sv-sub .n small{display:block;font-size:10px;font-weight:600;color:var(--text2);margin-top:2px;}
-.sv-sub .go{font-size:11px;font-weight:800;color:var(--blue);}
-.sv-sub.off{opacity:.6;}
-.sv-3 img.ic,.sv-4 img.ic{display:block;height:46px;width:auto;max-width:90%;margin:0 auto 6px;object-fit:contain;}
-.sv-sub img.ic2{width:34px;height:34px;object-fit:contain;display:block;}
-.sv-sub i{width:38px;display:flex;justify-content:center;}
-.sv-sub.off .go{color:#999;}
-</style>
-<div class="sv-main" style="--c:#DB444C;">
-  <div class="t">ワンバランスボクシングジム</div>
-  <div class="s">きつい・辛いを、楽しいに。ボクシング革命。</div>
-  <div class="sv-3"><div><img class="ic" src="img/glove.png" alt="" loading="lazy">ボクシング</div><div><img class="ic" src="img/kick.png" alt="" loading="lazy">キックボクササイズ</div><div><img class="ic" src="img/handshake.png" alt="" loading="lazy">仲間・大会</div></div>
-  <a class="sv-btn" href="https://www.one-balance.jp" target="_blank" rel="noopener">体験・詳細を見る →</a>
-</div>
-<div class="sv-main" style="--c:#222;">
-  <div class="t">ONE-TRE パーソナル</div>
-  <div class="s">完全マンツーマン・プライベートメニュー<br>目標は「どこも痛くない、使える体」</div>
-  <div class="sv-4"><div><img class="ic" src="img/muscle.png" alt="" loading="lazy">筋力</div><div><img class="ic" src="img/abs.png" alt="" loading="lazy">体幹</div><div><img class="ic" src="img/chain.png" alt="" loading="lazy">連動性</div><div><img class="ic" src="img/stretch.png" alt="" loading="lazy">柔軟性</div></div>
-  <div style="font-size:11px;text-align:center;color:var(--text2);margin-bottom:10px;font-weight:700;">4つのバランスを、あなた専用に。</div>
-  <a class="sv-btn" href="https://one-tre.com" target="_blank" rel="noopener">ONE-TREを見る →</a>
-</div>
-<div style="font-size:11px;font-weight:800;color:var(--text2);letter-spacing:2px;margin:18px 0 8px;text-align:center;">— その他の取り組み —</div>
-<a class="sv-sub" href="https://onebalanceyume-beep.github.io/on-lineBOXINGreservation/lp_v3.html" target="_blank" rel="noopener"><i><img class="ic2" src="img/play.png" alt="" loading="lazy"></i><div class="n">オンラインボクシングアカデミー<small>いつでもどこでも、動画で学ぶ</small></div><span class="go">見る →</span></a>
-<a class="sv-sub" href="https://onebalanceyume-beep.github.io/onebalance-sponsor-partnership/happykids_partner_application.html" target="_blank" rel="noopener"><i><img class="ic2" src="img/sprout.png" alt="" loading="lazy"></i><div class="n">HAPPY KIDS PROJECT<small>児童養護施設の自立支援パートナー</small></div><span class="go">見る →</span></a>
-<div class="sv-sub off"><i><img class="ic2" src="img/bubble.png" alt="" loading="lazy"></i><div class="n">ESSENTIAL COACHING<small>自分の思いを言葉にする学び</small></div><span class="go">準備中</span></div>
-<div class="sv-sub off"><i><img class="ic2" src="img/people.png" alt="" loading="lazy"></i><div class="n">オンラインサロン<small>挑戦を応援するコミュニティ</small></div><span class="go">準備中</span></div>
+  <div class="sv-main" style="--c:#4a3530;">
+    <div class="sv-tag">PERSONAL</div>
+    <div class="t">ONE-TRE パーソナル</div>
+    <ul class="sv-ul">
+      <li><b>形式</b>完全マンツーマン・プライベートメニュー</li>
+      <li><b>目標</b>どこも痛くない、使える体</li>
+      <li><b>流れ</b>痛くない体 → 使える体 → 自己実現</li>
+      <li><b>4項目</b>筋力・体幹・連動性・柔軟性を、あなた専用のバランスで</li>
+    </ul>
+    <a class="sv-btn" href="https://one-tre.com" target="_blank" rel="noopener">ONE-TREを見る →</a>
+  </div>
+
+  <div class="sv-main" style="--c:#4a3530;">
+    <div class="sv-tag">SOCIAL</div>
+    <div class="t">HAPPY KIDS PROJECT</div>
+    <ul class="sv-ul">
+      <li><b>目的</b>児童養護施設の子どもたちの自立支援</li>
+      <li><b>ゴール</b>18歳で施設を出た後、自分で食べて、生活できる人を増やす</li>
+      <li><b>活動</b>施設の先生向けコーチング研修（年5回）</li>
+    </ul>
+    <a class="sv-btn" href="https://onebalanceyume-beep.github.io/onebalance-sponsor-partnership/happykids_partner_application.html" target="_blank" rel="noopener">パートナー申込みを見る →</a>
+  </div>
+
+  <div class="sv-more">その他の取り組み</div>
+  <a class="sv-sub" href="https://onebalanceyume-beep.github.io/on-lineBOXINGreservation/lp_v3.html" target="_blank" rel="noopener"><div class="n">オンラインボクシングアカデミー<small>いつでもどこでも、動画で学ぶ</small></div><span class="go">見る →</span></a>
+  <div class="sv-sub off"><div class="n">ESSENTIAL COACHING<small>自分の思いを言葉にする学び</small></div><span class="go">準備中</span></div>
+  <div class="sv-sub off"><div class="n">オンラインサロン<small>挑戦を応援するコミュニティ</small></div><span class="go">準備中</span></div>
 
   <div class="ch-nav">
     <a href="#ch10" class="prev">← 第10章へ</a>
@@ -1045,12 +1051,12 @@ body{background:var(--cr);font-family:var(--sans);color:var(--k);}
 </div>
 
 <div class="footer">
-  <div class="footer-name">One-BALANCE BOXING GYM</div>
+  <div class="footer-name">ONE-BALANCE BOXING GYM</div>
   <div class="footer-info">
     鳥取県米子市車尾6丁目8-59<br>
     TEL：0859-49-5275<br>
     <br>
-    © One-BALANCE All Rights Reserved.
+    © ONE-BALANCE All Rights Reserved.
   </div>
 </div>
 
