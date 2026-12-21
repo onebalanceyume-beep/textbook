@@ -450,6 +450,16 @@ body{background:#fff;}
 .meter-fill{background:#DD0B1B;}
 .sidebar-nav .num,.sidebar-nav .num.b,.sidebar-nav .num.g,.sidebar-nav .num.o,.toc-num.b,.toc-num.g{background:#DD0B1B!important;color:#fff!important;}
 .toc-num{background:none!important;}
+
+/* 8章 セルフチェック */
+.sc-group{margin:0 8px 22px 0;border:2px solid #111;background:#fff;box-shadow:6px 6px 0 #DD0B1B;}
+.sc-head{display:flex;align-items:center;gap:10px;background:#DD0B1B;color:#fff;padding:10px 14px;font-weight:900;}
+.sc-lv{font-style:italic;font-size:20px;}.sc-name{flex:1;font-size:14px;}.sc-n{font-size:13px;letter-spacing:1px;}
+.sc-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-top:2px solid #111;padding:14px;font:inherit;font-weight:700;font-size:14px;line-height:1.6;color:#111;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.sc-item:first-of-type{border-top:0;}
+.sc-mark{flex:0 0 32px;height:32px;border:2px solid #111;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#DD0B1B;}
+.sc-item.on{background:#fff1f2;}.sc-item.on .sc-mark{background:#DD0B1B;color:#fff;border-color:#DD0B1B;}
+.sc-note{font-size:12px;font-weight:700;color:#555;}
 </style>
 </head>
 <body>
@@ -923,25 +933,9 @@ body{background:#fff;}
   <div class="ch-line"></div>
 
   <div class="section">
-    <h3>8-2. 自己診断チェックリスト</h3>
-    <p>鏡の前で、または動画撮影しながらチェックしてみましょう。<strong>合格点は70%以上</strong>です。</p>
-
-    <div class="meter-card">
-      <div class="meter-head">
-        <div>
-          <div class="meter-label">あなたの達成度</div>
-          <div id="check-status-text" style="font-size:11px;color:var(--text2);margin-top:2px;">読み込み中...</div>
-        </div>
-        <div class="meter-pct" id="check-pct">0%</div>
-      </div>
-      <div class="meter-bar">
-        <div class="meter-fill" id="check-fill" style="width:0%"></div>
-        <div class="meter-target"></div>
-      </div>
-      <div class="meter-status ng" id="check-status">あと70%まで頑張ろう！</div>
-    </div>
-
-    <ul class="checklist" id="check-list"></ul>
+    <h3>8-2. Lv.別 セルフチェック</h3>
+    <p>鏡の前で、できたらタップで○。点数も合格もなし。<strong>判定はトレーナー</strong>が行います。</p>
+    <div id="check-list"></div>
   </div>
 
   <div class="section">
@@ -1241,7 +1235,7 @@ function calcScore(group, items){
   return Math.round((total / items.length) * 100);
 }
 
-function updateCheckMeter(){
+function updateCheckMeter(){ return; /* 旧：点数メーター廃止 */
   const score = calcScore('check', CHECKS);
   document.getElementById('check-pct').textContent = score + '%';
   document.getElementById('check-fill').style.width = score + '%';
@@ -1303,21 +1297,26 @@ function renderCurriculum(){
 }
 function updateCurrMeter(){}
 
+const SC = [
+  {lv:'Lv.1', name:'構え・ガード・戻し', items:[
+    ['s1a','足幅が、肩幅くらい'],['s1b','後ろ足のかかとが、上がっている'],['s1c','ガードが、頬の高さ'],['s1d','脇が、開いていない']]},
+  {lv:'Lv.2', name:'ジャブ', items:[
+    ['s2a','自分の鼻の高さに、まっすぐ打てる'],['s2b','構えを崩さずに打てる'],['s2c','打ったあと、ガードに戻せる'],['s2d','止まらず、スムーズに連続で打てる']]},
+  {lv:'Lv.3', name:'ストレート（ワンツー）', items:[
+    ['s3a','足をしっかりひねって打てる'],['s3b','槍のように、まっすぐ刺せる'],['s3c','バランスを崩さずに打てる'],['s3d','ジャブから、スムーズにワンツーが打てる']]},
+  {lv:'Lv.4', name:'ステップ（前後）', items:[
+    ['s4a','踏み込みで、足幅がずれない'],['s4b','バックステップも、スムーズ'],['s4c','ステップを踏みながら、3分間シャドーできる']]},
+  {lv:'Lv.5', name:'フック（左右）', items:[
+    ['s5a','フックを打つとき、反対の手のガードがある'],['s5b','横にも、ちゃんと動ける']]}
+];
 function renderChecks(){
   const list = document.getElementById('check-list');
-  list.innerHTML = CHECKS.map(c=>{
-    const st = getStatus('check', c.id);
-    return `<li>
-      <div class="cl-text">${c.text}</div>
-      <div class="cl-status">
-        <button class="cl-btn x ${st==='x'?'active':''}" data-check="${c.id}" data-val="x">×</button>
-        <button class="cl-btn t ${st==='t'?'active':''}" data-check="${c.id}" data-val="t">△</button>
-        <button class="cl-btn o ${st==='o'?'active':''}" data-check="${c.id}" data-val="o">○</button>
-      </div>
-    </li>`;
-  }).join('');
+  list.innerHTML = SC.map(g=>{
+    const n = g.items.filter(i=>getStatus('check',i[0])==='o').length;
+    return `<div class="sc-group"><div class="sc-head"><span class="sc-lv">${g.lv}</span><span class="sc-name">${g.name}</span><span class="sc-n">${n}/${g.items.length}</span></div>`+
+      g.items.map(i=>`<button class="sc-item ${getStatus('check',i[0])==='o'?'on':''}" data-sc="${i[0]}"><span class="sc-mark">${getStatus('check',i[0])==='o'?'○':''}</span><span>${i[1]}</span></button>`).join('')+`</div>`;
+  }).join('')+'<p class="sc-note">Lv.6 以降は、トレーナーが見ます。</p>';
 }
-
 function renderCats(){
   const grid = document.getElementById('cat-grid');
   grid.innerHTML = CATS.map(c=>`
@@ -1340,15 +1339,12 @@ document.addEventListener('click', (e)=>{
     updateCurrMeter();
     return;
   }
-  const cl = e.target.closest('.cl-btn');
-  if(cl){
+  const sc = e.target.closest('.sc-item');
+  if(sc){
     e.preventDefault();
-    const id = cl.dataset.check;
-    const val = cl.dataset.val;
-    setStatus('check', id, val);
-    document.querySelectorAll(`.cl-btn[data-check="${id}"]`).forEach(b=>b.classList.remove('active'));
-    cl.classList.add('active');
-    updateCheckMeter();
+    const id = sc.dataset.sc;
+    setStatus('check', id, getStatus('check', id)==='o' ? 'x' : 'o');
+    renderChecks();
     return;
   }
   const vb = e.target.closest('.vbtn');
