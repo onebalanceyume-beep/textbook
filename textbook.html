@@ -460,6 +460,12 @@ body{background:#fff;}
 .sc-mark{flex:0 0 32px;height:32px;border:2px solid #111;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#DD0B1B;}
 .sc-item.on{background:#fff1f2;}.sc-item.on .sc-mark{background:#DD0B1B;color:#fff;border-color:#DD0B1B;}
 .sc-note{font-size:12px;font-weight:700;color:#555;}
+
+.sc-total{margin:0 8px 14px 0;border:2px solid #111;background:#fff;box-shadow:6px 6px 0 #DD0B1B;padding:14px;}
+.sc-total-top{display:flex;justify-content:space-between;font-weight:900;font-style:italic;font-size:18px;margin-bottom:8px;}
+.sc-bar{height:18px;border:2px solid #111;background:#fff;overflow:hidden;}
+.sc-bar-fill{height:100%;width:0;background:#DD0B1B;transition:width .4s;}
+.sc-total-msg{margin-top:8px;font-size:13px;font-weight:700;}
 </style>
 </head>
 <body>
@@ -934,7 +940,9 @@ body{background:#fff;}
 
   <div class="section">
     <h3>8-2. Lv.別 セルフチェック</h3>
-    <p>鏡の前で、できたらタップで○。点数も合格もなし。<strong>判定はトレーナー</strong>が行います。</p>
+    <p>鏡の前で、できたらタップで○。合格・不合格はありません。<br>本当にできているかの<strong>判定はトレーナー</strong>が行います。</p>
+    <div class="sc-total"><div class="sc-total-top"><span>できた数</span><span id="sc-total-n">0 / 0</span></div><div class="sc-bar"><div class="sc-bar-fill" id="sc-bar-fill"></div></div><div class="sc-total-msg" id="sc-total-msg"></div></div>
+    <p class="sc-note">※ 印は、このスマホの中だけに保存されます（自分のスマホ専用）。機種変更やブラウザのデータ削除をすると消えます。</p>
     <div id="check-list"></div>
   </div>
 
@@ -1311,6 +1319,11 @@ const SC = [
 ];
 function renderChecks(){
   const list = document.getElementById('check-list');
+  const all=SC.reduce((a,g)=>a+g.items.length,0), done=SC.reduce((a,g)=>a+g.items.filter(i=>getStatus('check',i[0])==='o').length,0);
+  const pct=Math.round(done/all*100);
+  document.getElementById('sc-total-n').textContent=done+' / '+all;
+  document.getElementById('sc-bar-fill').style.width=pct+'%';
+  document.getElementById('sc-total-msg').textContent = done===0?'ひとつずつ、チェックしてみよう。': done<all/2?'いいペース。この調子！': done<all?'半分こえた！あと少し。':'Lv.1〜5 ぜんぶ○！次はトレーナーに見てもらおう。';
   list.innerHTML = SC.map(g=>{
     const n = g.items.filter(i=>getStatus('check',i[0])==='o').length;
     return `<div class="sc-group"><div class="sc-head"><span class="sc-lv">${g.lv}</span><span class="sc-name">${g.name}</span><span class="sc-n">${n}/${g.items.length}</span></div>`+
