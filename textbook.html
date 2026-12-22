@@ -511,7 +511,6 @@ body:not(.paged) #ch6{display:block;}
 
 /* ===== 引き気味表示（スマホ）＋ 背景に薄い写真 ===== */
 body{background:#fff;position:relative;}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#fff url(img/bg-founder.jpg) center 20%/cover no-repeat;opacity:.09;}
 .chapter{background:transparent;}
 @media(max-width:767px){
   .main{padding:0 10px 70px;}
@@ -527,7 +526,38 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   .profile-photo{aspect-ratio:1/1;max-height:260px;}
   .profile-photo img{object-position:50% 18%;}
   .mb-header{padding:8px 12px;margin:0 -10px;}
-  .mb-header img{height:30px;}
+  .mb-header img{height:26px;}
+  .mb-header{padding:6px 12px!important;}
+}
+
+/* ===== 上固定バー（章タブ＋今の章） / 余白 ===== */
+.topbar{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 2px 0 #111;}
+.topbar .mb-header{position:static;box-shadow:none;}
+@media(max-width:767px){.topbar{margin:0 -10px;}.mb-header,.mb-header{margin:0!important;}}
+.chtabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px 12px;background:#fff;border-bottom:1px solid #eee;scrollbar-width:none;}
+.chtabs::-webkit-scrollbar{display:none;}
+.chtabs a{flex:0 0 auto;font-size:13px;font-weight:800;color:#111;text-decoration:none;padding:5px 12px;border:1.5px solid #111;border-radius:999px;background:#fff;white-space:nowrap;}
+.chtabs a.on{background:#DD0B1B;border-color:#DD0B1B;color:#fff;}
+.ch-stick{display:none;background:#DD0B1B;color:#fff;font-size:13px;font-weight:900;padding:6px 14px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ch-stick.show{display:block;}
+.ch-stick small{opacity:.8;letter-spacing:2px;margin-right:8px;font-size:10px;}
+[id^="s-"],.chapter,#top{scroll-margin-top:110px;}
+@media(min-width:1024px){.topbar{margin:0 -40px;padding:0 40px;}}
+/* 余白をたっぷり */
+.main{padding-bottom:160px!important;}
+.chapter{padding-bottom:90px!important;margin-bottom:40px;}
+.section{margin-bottom:34px;}
+.section h3{margin-top:38px!important;margin-bottom:14px!important;}
+.section p,.chapter p{line-height:2.05!important;margin-bottom:14px;}
+.box,.term,.record,.letter,.profile,.ch-sum,.mycard,.eyes-top,.checklist,.video-thumb,.meter-card{margin-top:20px!important;margin-bottom:26px!important;}
+.box p,.box li,.ch-sum li,.term-desc,.checklist li{line-height:2!important;}
+.box li,.ch-sum li{margin-bottom:6px!important;}
+.checklist li{margin-bottom:14px!important;padding-top:16px;padding-bottom:16px;}
+.toc-item{margin-bottom:14px!important;}
+.ch-nav{margin-top:40px;margin-bottom:20px;}
+@media(max-width:767px){
+  .chapter{padding-left:16px!important;padding-right:16px!important;}
+  .ch-head{margin:0 -26px 22px!important;padding:22px 26px 40px!important;}
 }
 </style>
 </head>
@@ -557,10 +587,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 <main class="main">
 
+<div class="topbar" id="topbar">
 <header class="mb-header">
   <img src="logo.jpg" alt="ONE-BALANCE" onerror="this.style.display='none'">
   <button class="mb-menu" onclick="document.getElementById('mb-toc').classList.add('open')">目次 ☰</button>
 </header>
+<nav class="chtabs" id="chtabs" aria-label="章の移動"><a href="#top" data-tab="top">ホーム</a><a href="#ch1" data-tab="ch1">はじめに</a><a href="#ch2" data-tab="ch2">心構え</a><a href="#ch3" data-tab="ch3">マナー</a><a href="#ch4" data-tab="ch4">用語</a><a href="#ch5" data-tab="ch5">基礎・準備</a><a href="#ch6" data-tab="ch6">Lv.現在地</a><a href="#ch7" data-tab="ch7">技術別</a><a href="#ch8" data-tab="ch8">上達のコツ</a><a href="#ch10" data-tab="ch10">食事</a><a href="#ch11" data-tab="ch11">サービス</a></nav>
+<div class="ch-stick" id="chstick"></div>
+</div>
 
 <div class="mb-toc" id="mb-toc" onclick="if(event.target===this)this.classList.remove('open')">
   <div class="mb-toc-inner">
@@ -1605,6 +1639,31 @@ window.addEventListener('DOMContentLoaded', ()=>{
   try{history.scrollRestoration='manual';}catch(e){}
   buildSubs();route();
 })();
+
+  (function(){
+    var tabs=document.getElementById('chtabs'),stick=document.getElementById('chstick'),bar=document.getElementById('topbar');
+    function setActive(){
+      var h=location.hash||'';var m=/^#(ch\d+)/.exec(h);var id=m?m[1]:'top';
+      var on=null;tabs.querySelectorAll('a').forEach(function(a){var x=a.getAttribute('data-tab')===id;a.classList.toggle('on',x);if(x)on=a;});
+      if(on){try{tabs.scrollTo({left:on.offsetLeft-16,behavior:'smooth'});}catch(e){tabs.scrollLeft=on.offsetLeft-16;}}
+    }
+    var tick=false;
+    function upd(){
+      tick=false;var bb=bar.getBoundingClientRect().bottom;var cur=null;
+      document.querySelectorAll('.chapter').forEach(function(c){
+        if(!c.offsetParent)return;var hd=c.querySelector('.ch-head,.ch-ttl');if(!hd)return;
+        var r=c.getBoundingClientRect(),hr=hd.getBoundingClientRect();
+        var hb=(c.querySelector('.ch-head')||hd).getBoundingClientRect().bottom;
+        if(hb<bb-4&&r.bottom>bb+20)cur=c;
+      });
+      if(cur){var n=cur.querySelector('.ch-num'),t=cur.querySelector('.ch-ttl');
+        stick.innerHTML='<small>'+(n?n.textContent.trim():'')+'</small>'+(t?t.textContent.replace(/\s+/g,''):'');stick.classList.add('show');}
+      else stick.classList.remove('show');
+    }
+    window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+    window.addEventListener('hashchange',function(){setActive();setTimeout(upd,50);});
+    setActive();upd();
+  })();
 </script>
 </body>
 </html>
