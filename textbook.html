@@ -559,6 +559,30 @@ body{background:#fff;position:relative;}
   .chapter{padding-left:16px!important;padding-right:16px!important;}
   .ch-head{margin:0 -26px 22px!important;padding:22px 26px 40px!important;}
 }
+
+/* ch10 箇条書き・星 / ch11 アニメ・改行 */
+.box ul,.box ol{margin:4px 0 0 20px;padding:0;}
+.box li{margin-bottom:8px;line-height:1.9;}
+.sv-plain{margin:10px 0 0 20px;font-size:13px;line-height:1.9;}
+.star-list{list-style:none!important;margin:0!important;padding:0;}
+.star-list li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:12px 0;border-top:2px solid #111;margin:0!important;}
+.star-list li:first-child{border-top:0;}
+.star-list .nm{font-weight:900;font-size:16px;}
+.star-list .st{color:#DD0B1B;font-weight:900;font-size:18px;letter-spacing:2px;white-space:nowrap;}
+.star-list small{grid-column:1/-1;font-size:12px;opacity:.75;}
+.sv-ul li{word-break:normal!important;overflow-wrap:anywhere;}
+.nw{white-space:nowrap;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+.chips span{white-space:nowrap;border:2px solid #111;padding:2px 10px;font-weight:900;font-size:13px;background:#fff;}
+.chips span:not(:last-child)::after{content:"";}
+#ch11{overflow-x:clip;}
+.sv-box{overflow:hidden;}
+.slw{overflow:visible;}
+.sv-box.slide{opacity:0;transform:translateX(-120%) skewX(-16deg);}
+.sv-box.slide.rt{transform:translateX(120%) skewX(16deg);}
+.sv-box.slide.in{opacity:1;transform:none;transition:transform .7s cubic-bezier(.2,.9,.25,1),opacity .4s ease-out;}
+.sv-box.slide.in:nth-of-type(2){transition-delay:.0s}
+@media(prefers-reduced-motion:reduce){.sv-box.slide{opacity:1;transform:none;}}
 </style>
 </head>
 <body>
@@ -1113,33 +1137,86 @@ body{background:#fff;position:relative;}
   <div class="ch-sub">NUTRITION</div>
   <div class="ch-line"></div>
 
-  <div class="ch-sum"><b>3行でわかる</b><ol><li>タンパク質と炭水化物をしっかり。油は魚から。</li><li>練習後30分以内に、タンパク質を摂る。</li><li>水分は体重×35mlが目安。サプリは「補助」。</li></ol></div>
+  <div class="ch-sum"><b>3行でわかる</b><ol><li>タンパク質と炭水化物をしっかり。油は魚から。</li><li>練習後は、しっかり食べる。</li><li>水は、びっくりするほど飲む。サプリは「補助」。</li></ol></div>
 
   <div class="section">
-    <h3 id="s-10-1" data-toc="1">10-1. オススメの食べ方</h3>
-    <p>基本的には、<strong>タンパク質と炭水化物をしっかり摂ること</strong>。そして<strong>油をなるべく避けること</strong>。もし油を取るのであれば、<strong>魚から取るローファット方式</strong>でやることをお勧めします。</p>
+    <h3 id="s-10-1" data-toc="1">10-1. 食事の基本</h3>
     <div class="box">
-      <div class="box-ttl">🍚 主食（炭水化物）</div>
-      <p>白米・玄米・蕎麦・全粒粉パン。練習前のエネルギー源として欠かせません。</p>
+      <div class="box-ttl">✅ これだけ守る</div>
+      <ul>
+        <li>タンパク質と炭水化物を、しっかり食べる</li>
+        <li>油は、なるべく取らない</li>
+        <li>油を取るなら、魚から</li>
+      </ul>
     </div>
     <div class="box">
-      <div class="box-ttl">🍗 タンパク質</div>
-      <p>鶏むね肉・鮭・卵・納豆・豆腐。筋肉の修復に必須。1日3回はタンパク質を入れましょう。</p>
+      <div class="box-ttl">🥗 ローファット方式って？</div>
+      <ul>
+        <li><b>ローファット ＝ 低脂質</b>（油・脂を取りすぎない食べ方）</li>
+        <li>体に負担がかかりにくい</li>
+        <li>そのぶん、痩せやすい</li>
+      </ul>
     </div>
     <div class="box">
-      <div class="box-ttl">🐟 油は魚から（ローファット方式）</div>
-      <p>油を取るなら、サラダ油やバターではなく<strong>魚の油</strong>から。鮭・サバ・イワシなどの青魚がベスト。</p>
+      <div class="box-ttl">🍚 炭水化物（エネルギー源）</div>
+      <ul><li>白米・玄米・蕎麦・全粒粉パン</li></ul>
     </div>
     <div class="box">
-      <div class="box-ttl">🍌 練習前のおすすめ</div>
-      <p>バナナ1本がおすすめ。<strong>注意：空腹の時にバナナはあまり良くない</strong>ので、軽く何か食べてからバナナを摂取するか、別のもので代用しましょう。</p>
+      <div class="box-ttl">🍗 タンパク質（筋肉の修復）</div>
+      <ul>
+        <li>鶏むね肉・鮭・卵・納豆・豆腐</li>
+        <li>1日3回は、タンパク質を入れる</li>
+      </ul>
+    </div>
+    <div class="box">
+      <div class="box-ttl">🐟 油は魚から</div>
+      <ul>
+        <li>サラダ油・バターは避ける</li>
+        <li>鮭・サバ・イワシなどの青魚がベスト</li>
+      </ul>
+    </div>
+    <div class="box">
+      <div class="box-ttl">🍌 練習前</div>
+      <ul>
+        <li>バナナ1本がおすすめ</li>
+        <li>空腹でバナナはNG。軽く食べてから</li>
+      </ul>
     </div>
   </div>
 
   <div class="section">
-    <h3 id="s-10-2" data-toc="1">10-2. 避けたい食べ物</h3>
+    <h3 id="s-10-2" data-toc="1">10-2. 長尾はこうしている</h3>
+    <div class="box">
+      <div class="box-ttl">🍗 長尾のタンパク質（鶏むね肉）</div>
+      <ol>
+        <li>鶏むね肉を、薄くスライスする</li>
+        <li>沸騰したお湯に、塩を入れる</li>
+        <li>むね肉を入れて、煮る</li>
+        <li>タッパーに入れる</li>
+        <li>食事ごとに、少しずつ食べる</li>
+      </ol>
+    </div>
+    <div class="box">
+      <div class="box-ttl">🌭 味つけ</div>
+      <ul>
+        <li>マスタードを、ちょっとかける</li>
+        <li>いい悪いは置いといて、個人的にはめちゃくちゃおすすめ</li>
+      </ul>
+    </div>
+    <div class="box">
+      <div class="box-ttl">🐟 油</div>
+      <ul>
+        <li>油は、魚からしか取らない</li>
+        <li>家のフライパンに、油がないくらいの勢い</li>
+      </ul>
+    </div>
+    <p class="sc-note">※ あくまで長尾のやり方です。合う・合わないは人それぞれ。</p>
+  </div>
+
+  <div class="section">
+    <h3 id="s-10-3" data-toc="1">10-3. 避けたい食べ物</h3>
     <div class="box r">
-      <div class="box-ttl">⚠️ 避けるべき食べ物</div>
+      <div class="box-ttl">⚠️ 頻度を減らす</div>
       <ul>
         <li>揚げ物（毎日は避ける）</li>
         <li>清涼飲料水・甘いジュース</li>
@@ -1148,47 +1225,69 @@ body{background:#fff;position:relative;}
         <li>カップ麺（時々ならOK）</li>
       </ul>
     </div>
-    <p>完全に絶つ必要はありません。「頻度を減らす」ことが大事。週末のご褒美として楽しむのはOK。</p>
+    <ul class="sv-plain"><li>完全に絶つ必要はなし</li><li>週末のご褒美はOK</li></ul>
   </div>
 
   <div class="section">
-    <h3 id="s-10-3" data-toc="1">10-3. 練習前後の食事タイミング</h3>
+    <h3 id="s-10-4" data-toc="1">10-4. 練習前後の食事</h3>
     <div class="box">
       <div class="box-ttl">⏰ 練習前（30〜60分前）</div>
-      <p>軽めの炭水化物を少量。バナナ1本・おにぎり1個など。お腹いっぱいだと動けません。</p>
+      <ul><li>軽めの炭水化物を少し（バナナ・おにぎり1個）</li><li>お腹いっぱいは動けない</li></ul>
     </div>
     <div class="box">
       <div class="box-ttl">⏰ 練習後（30分以内）</div>
-      <p>タンパク質を必ず摂る。プロテイン・鶏むね肉・卵など。「ゴールデンタイム」と呼ばれる吸収しやすい時間。</p>
+      <ul><li>タンパク質を必ず摂る（プロテイン・鶏むね肉・卵）</li><li>体が吸収しやすい「ゴールデンタイム」</li></ul>
     </div>
     <div class="box">
       <div class="box-ttl">⏰ 練習後（1〜2時間後）</div>
-      <p>しっかりとした食事。ご飯・タンパク質・野菜のバランスで。</p>
+      <ul><li><b>しっかり食べる</b></li><li>ご飯・タンパク質・野菜のバランスで</li></ul>
     </div>
   </div>
 
   <div class="section">
-    <h3 id="s-10-4" data-toc="1">10-4. 水分補給の正解</h3>
-    <p>ボクシングは想像以上に水分を失います。脱水は集中力低下・怪我の原因になります。</p>
+    <h3 id="s-10-5" data-toc="1">10-5. 水分は、びっくりするほど飲む</h3>
     <div class="box">
-      <div class="box-ttl">💧 1日の水分量</div>
-      <p>体重 × 35ml が目安。体重70kgなら2.4リットル。練習日はもっと多く。</p>
+      <div class="box-ttl">💧 1日の目安</div>
+      <ul>
+        <li><b>体重 × 35ml</b>（体重70kgなら2.4リットル）</li>
+        <li>練習日は、もっと多く</li>
+        <li>水分不足は、集中力ダウンとケガのもと</li>
+      </ul>
     </div>
     <div class="box r">
-      <div class="box-ttl">☀️ 夏場の練習・熱中症対策</div>
-      <p>夏場の練習は熱中症になりやすいので注意が必要です。対策としては、<strong>「塩を取る」ではなく「ミネラルを取る」</strong>という認識を持つことが大事になります。<br><br>そんな時は<strong>ポカリスエット</strong>が一番効果的だと思います。</p>
+      <div class="box-ttl">☀️ 夏の熱中症対策</div>
+      <ul>
+        <li>「塩を取る」ではなく「<b>ミネラルを取る</b>」</li>
+        <li>長尾のおすすめは、ポカリスエット</li>
+      </ul>
     </div>
   </div>
 
   <div class="section">
-    <h3 id="s-10-5" data-toc="1">10-5. サプリメントのオススメ</h3>
+    <h3 id="s-10-6" data-toc="1">10-6. サプリメント（★は重要度）</h3>
     <div class="box">
-      <div class="box-ttl">💊 まず買うならこれ</div>
-      <p><strong>プロテイン</strong>：練習前から練習後30分以内の間に摂取するとより効果的。ホエイ系がおすすめ。<br><strong>マルチビタミン</strong>：食事で不足しがちな栄養素を補う。<br><strong>EAA（推奨）</strong>：必須アミノ酸9種をバランスよく含む。BCAAより上位互換でおすすめ。<br><strong>BCAA</strong>：EAAが取れない人はこちらでもOK。</p>
+      <div class="box-ttl">💊 長尾の個人的な評価</div>
+      <ul class="star-list">
+        <li><span class="nm">プロテイン</span><span class="st">★★★</span><small>練習前〜練習後30分以内に。ホエイ系がおすすめ</small></li>
+        <li><span class="nm">EAA</span><span class="st">★★★</span><small>必須アミノ酸9種。次の日に疲れを残しにくい</small></li>
+        <li><span class="nm">BCAA</span><span class="st">★★</span><small>いいけど、EAAには勝てない（長尾の感想）</small></li>
+        <li><span class="nm">マルチビタミン</span><span class="st">★</span><small>食事で足りない分を補う</small></li>
+      </ul>
+      <p class="sc-note">※ 個人的な主観です。</p>
+    </div>
+    <div class="box">
+      <div class="box-ttl">🔥 できれば、取っておいたほうがいい</div>
+      <ul>
+        <li>疲れの残り方が、全然違う</li>
+        <li>大人になってから始める人ほど、<b>疲れを残さないこと</b>が大事</li>
+      </ul>
     </div>
     <div class="box r">
-      <div class="box-ttl">⚠️ サプリメントの注意</div>
-      <p>サプリメントは「補助」です。食事を疎かにしてサプリだけに頼るのはNG。基本は食事、足りない部分をサプリで補うイメージで。</p>
+      <div class="box-ttl">⚠️ 注意</div>
+      <ul>
+        <li>サプリは「補助」</li>
+        <li>基本は食事。足りない分をサプリで補う</li>
+      </ul>
     </div>
   </div>
 
@@ -1208,15 +1307,16 @@ body{background:#fff;position:relative;}
   <p class="sv-lead">教科書を読んでいただき、<br>ありがとうございました。<br>最後に、ONE-BALANCEの<br>取り組みを紹介します。</p>
 
   <div class="sv-tag top" id="s-11-1" data-toc="1" data-t="理念・ビジョン・ミッション">ONE-BALANCE</div>
-  <div class="sv-box"><b>PHILOSOPHY</b><p>心と体を元気に。<br>カッコよく、素敵に。</p></div>
-  <div class="sv-box"><b>VISION</b><p>日本一、始めやすく、<br>成長できる場所にする。</p></div>
-  <div class="sv-box"><b>MISSION</b><p>ボクシング革命。<br>「きつい・辛い」を<br>「楽しい」に変える。</p></div>
+  <div class="sv-box slide"><b>PHILOSOPHY</b><p>心と体を元気に。<br>カッコよく、素敵に。</p></div>
+  <div class="sv-box slide rt"><b>VISION</b><p>日本一、始めやすく、<br>成長できる場所にする。</p></div>
+  <div class="sv-box slide"><b>MISSION</b><p>ボクシング革命。<br>「きつい・辛い」を<br>「楽しい」に変える。</p></div>
 
   <div class="sv-main" style="--c:#DB444C;">
     <div class="sv-tag" id="s-11-2" data-toc="1" data-t="ワンバランスボクシングジム">BOXING</div><div class="sv-logo"><img src="img/lg-gym.jpg" alt="" loading="lazy"></div>
     <div class="t">ワンバランス<br>ボクシングジム</div>
     <ul class="sv-ul">
-      <li><b>内容</b>フィットネス：ボクシング・キックボクササイズ</li>
+      <li><b>目的</b>「ボクシングは気軽なスポーツ」と感じてもらうために、<span class="nw">フィットネス専用</span>のボクシングジムにしました</li>
+      <li><b>コース</b><span class="chips"><span>ボクシング</span><span>キックボクササイズ</span></span></li>
       <li><b>HP</b>one-balance.jp</li>
     </ul>
     <a class="sv-btn" href="https://www.one-balance.jp" target="_blank" rel="noopener">体験・詳細を見る →</a>
@@ -1226,9 +1326,9 @@ body{background:#fff;position:relative;}
     <div class="sv-tag" id="s-11-3" data-toc="1" data-t="パーソナルジム ONE-TRE">PERSONAL</div><div class="sv-logo ot"><img src="img/lg-onetre.png" alt="" loading="lazy"></div>
     <div class="t">ONE-TRE<br>パーソナルトレーニングジム</div>
     <ul class="sv-ul">
-      <li><b>形式</b>完全マンツーマン・プライベートメニュー</li>
-      <li><b>目標</b>どこも痛くない、使える体</li>
-      <li><b>流れ</b>痛くない体 → 使える体 → 自己実現</li>
+      <li><b>形式</b>完全マンツーマン</li>
+      <li><b>目的</b>運動が初めて・基礎筋力が少ない人でも、まず「日常でどこも痛くない体」へ。そして「動きやすい体」にして、ボクシングなどの挑戦ができる体を目指します</li>
+      <li><b>流れ</b><span class="chips"><span>痛くない体</span><span>動きやすい体</span><span>挑戦</span></span></li>
       <li><b>4項目</b>筋力・体幹・連動性・柔軟性を、あなた専用のバランスで</li>
       <li><b>HP</b>one-tre.com</li>
     </ul>
@@ -1239,7 +1339,8 @@ body{background:#fff;position:relative;}
     <div class="sv-tag" id="s-11-4" data-toc="1" data-t="HAPPY KIDS PROJECT">SOCIAL</div><div class="sv-logo hk"><img src="img/lg-happykids.png" alt="" loading="lazy"></div>
     <div class="t">HAPPY KIDS PROJECT</div>
     <ul class="sv-ul">
-      <li><b>目的</b>児童養護施設の子どもたちの自立支援</li>
+      <li><b>目的</b>児童養護施設の子どもたちの自立支援。長尾自身も、身近な人がお世話になった経験があり、そうした子どもたちを支援するプロジェクトです</li>
+      <li><b>社会へ</b>ONE-BALANCEが、社会の役に立つ取り組み。協賛企業様の広告・CSR（社会貢献）の評価にもつながります</li>
       <li><b>ゴール</b>18歳で施設を出た後、自分で食べて、生活できる人を増やす</li>
       <li><b>活動</b>施設の先生向けコーチング研修（年5回）</li>
     </ul>
@@ -1247,7 +1348,8 @@ body{background:#fff;position:relative;}
   </div>
 
   <div class="sv-more" id="s-11-5" data-toc="1" data-t="その他の取り組み">その他の取り組み</div>
-  <a class="sv-sub" href="https://onebalanceyume-beep.github.io/on-lineBOXINGreservation/lp_v3.html" target="_blank" rel="noopener"><img class="sv-ic" src="img/lg-online.jpg" alt="" loading="lazy"><div class="n">オンラインボクシングアカデミー<small>いつでもどこでも、動画で学ぶ</small></div><span class="go">見る →</span></a>
+  <a class="sv-sub" href="https://onebalanceyume-beep.github.io/on-lineBOXINGreservation/lp_v3.html" target="_blank" rel="noopener"><img class="sv-ic" src="img/lg-online.jpg" alt="" loading="lazy"><div class="n">オンラインボクシング<small>いつでもどこでも、動画で学ぶ</small></div><span class="go">見る →</span></a>
+  <a class="sv-sub" href="https://onebalanceyume-beep.github.io/personal-BOXING/personal_boxing_top.html" target="_blank" rel="noopener"><div class="n">パーソナルボクシング<small>マンツーマンで、ボクシングを学ぶ</small></div><span class="go">見る →</span></a>
   <div class="sv-sub off"><img class="sv-ic" src="img/lg-coaching.png" alt="" loading="lazy"><div class="n">ESSENTIAL COACHING<small>自分の思いを言葉にする学び</small></div><span class="go">準備中</span></div>
   <div class="sv-sub off"><div class="n">オンラインサロン<small>挑戦を応援するコミュニティ</small></div><span class="go">準備中</span></div>
 
@@ -1663,6 +1765,15 @@ window.addEventListener('DOMContentLoaded', ()=>{
     window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
     window.addEventListener('hashchange',function(){setActive();setTimeout(upd,50);});
     setActive();upd();
+  })();
+
+  (function(){
+    var els=document.querySelectorAll('.sv-box.slide');if(!els.length)return;
+    function show(e,d){setTimeout(function(){e.classList.add('in');},d);}
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var i=[].indexOf.call(els,x.target._t);show(x.target._t,i*180);io.unobserve(x.target);}});},{threshold:.25});
+      els.forEach(function(e){var w=document.createElement('div');w.className='slw';e.parentNode.insertBefore(w,e);w.appendChild(e);w._t=e;io.observe(w);});
+    }else els.forEach(function(e){e.classList.add('in');});
   })();
 </script>
 </body>
