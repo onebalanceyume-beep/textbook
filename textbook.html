@@ -587,6 +587,19 @@ body{background:#fff;position:relative;}
 .nb{white-space:nowrap;}
 .chapter p{word-break:auto-phrase;line-break:strict;}
 .chapter p br+br{display:none;}
+
+/* 40〜50代でも読みやすい文字サイズ（スマホ） */
+@media(max-width:767px){
+  .section p,.chapter p{font-size:15.5px!important;line-height:2.05!important;}
+  .ch-sum li,.box p,.box li,.checklist li,.term-desc,.toc-item,.star-list small,.sv-ul li{font-size:15.5px!important;line-height:2!important;}
+  .box-ttl{font-size:16px!important;}
+  .section h3{font-size:20px!important;}
+  .term-name{font-size:17px!important;}
+  .star-list .nm{font-size:17px!important;}.star-list small{font-size:13.5px!important;}
+  .sc-note{font-size:12.5px!important;}
+  .chtabs a{font-size:14px;}
+}
+@media(min-width:768px){.section p,.chapter p,.box p,.box li{font-size:16px;line-height:2.05;}}
 </style>
 </head>
 <body>
@@ -809,8 +822,8 @@ body{background:#fff;position:relative;}
       <p>有酸素運動と筋トレが同時にできるのがボクシングの最大の魅力。3ヶ月で体が変わり始め、半年で見た目が変わります。</p>
     </div>
     <div class="box r">
-      <div class="box-ttl">② 折れないメンタル</div>
-      <p>パンチを打ち続けることで、ストレス耐性が自然と上がります。仕事のプレッシャーにも負けない強さが身につきます。</p>
+      <div class="box-ttl">② できるようになる自信</div>
+      <p>できなかったことが、できるようになる。その積み重ねが、自信になります。仕事や日常でも、「自分ならやれる」と思えるようになります。</p>
     </div>
     <div class="box r">
       <div class="box-ttl">③ 一生の仲間</div>
